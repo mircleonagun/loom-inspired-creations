@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Header, Footer } from "@/components/site-chrome";
 
 function NotFoundComponent() {
   return (
@@ -77,10 +78,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Loom Brand Studio — Where entrepreneurs become brands" },
-      { name: "description", content: "A boutique brand studio weaving logos, identities, and brand systems for founders building a legacy." },
-      { property: "og:title", content: "Loom Brand Studio" },
+      { title: "Spacecodetech — Where entrepreneurs become brands" },
+      { name: "description", content: "A boutique brand & code studio weaving logos, identities, and digital products for founders building a legacy." },
+      { property: "og:title", content: "Spacecodetech" },
       { property: "og:description", content: "Where entrepreneurs become brands." },
+      { property: "og:site_name", content: "Spacecodetech" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -117,8 +119,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <Header />
+      <main className="pt-0">
+        <Outlet />
+      </main>
+      <Footer />
     </QueryClientProvider>
   );
 }
