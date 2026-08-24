@@ -121,7 +121,7 @@ export function Footer() {
             <div className="text-xs tracking-[0.3em] uppercase text-gold mb-4">{title}</div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               {items.map(([label, href]) =>
-                href.startsWith("/") ? (
+                href !== "#" ? (
                   <li key={label}>
                     <Link to={href} className="hover:text-foreground transition">
                       {label}
