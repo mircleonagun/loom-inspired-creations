@@ -95,6 +95,21 @@ const STATS = [
   { n: 49, suffix: "", label: "4.9 avg rating", raw: "4.9" },
 ];
 
+const RATINGS = [
+  ["Fiverr", "4.9"],
+  ["Etsy", "4.9"],
+  ["Google", "4.9"],
+  ["Clutch", "4.9"],
+];
+
+const INDUSTRIES = ["Beauty", "F&B", "Retail", "Prof Services", "Events"];
+
+const IG_POSTS = [
+  ["2.4k", "86"], ["1.9k", "54"], ["3.1k", "120"], ["980", "32"],
+  ["4.5k", "210"], ["1.2k", "41"], ["2.8k", "95"], ["3.6k", "143"],
+  ["1.5k", "67"], ["2.1k", "78"], ["5.2k", "264"], ["1.7k", "49"],
+];
+
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
@@ -103,6 +118,7 @@ function Index() {
       <ScrollProgress />
       <CursorGlow />
       <Hero />
+      <RatingsBar />
       <Marquee />
       <Stats />
       {SERVICES.map((s, i) => (
@@ -113,9 +129,29 @@ function Index() {
       <ProcessSection />
       <Testimonials />
       <ContactCTA />
+      <InstagramSection />
     </div>
   );
 }
+
+function RatingsBar() {
+  return (
+    <section className="border-y border-border/50 py-8 px-6">
+      <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+        {RATINGS.map(([name, score], i) => (
+          <Reveal key={name} delay={i * 90} variant="up" className="text-center">
+            <div className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{name}</div>
+            <div className="mt-2 flex items-center justify-center gap-2">
+              <span className="text-gold text-sm">★★★★★</span>
+              <span className="font-serif italic text-xl text-gold-gradient">{score}</span>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 
 function Hero() {
   const lines = ["Your Dream.", "Our Craft.", "Your Legacy."];
