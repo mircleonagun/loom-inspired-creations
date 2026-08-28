@@ -256,3 +256,20 @@
 @media (prefers-reduced-motion: reduce) {
   .grain-overlay::before { animation: none; }
 }
+
+/* ---------- Reverse / variable-speed marquees ---------- */
+@keyframes marquee-rev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@utility animate-marquee-rev {
+  animation: marquee-rev 46s linear infinite;
+}
+@utility animate-marquee-slow {
+  animation: marquee 64s linear infinite;
+}
+@utility animate-marquee-rev-slow {
+  animation: marquee-rev 78s linear infinite;
+}
+.drag-strip { scrollbar-width: none; }
+.drag-strip::-webkit-scrollbar { display: none; }

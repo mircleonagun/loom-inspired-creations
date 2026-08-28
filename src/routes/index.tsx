@@ -95,6 +95,21 @@ const STATS = [
   { n: 49, suffix: "", label: "4.9 avg rating", raw: "4.9" },
 ];
 
+const RATINGS = [
+  ["Fiverr", "4.9"],
+  ["Etsy", "4.9"],
+  ["Google", "4.9"],
+  ["Clutch", "4.9"],
+];
+
+const INDUSTRIES = ["Beauty", "F&B", "Retail", "Prof Services", "Events"];
+
+const IG_POSTS = [
+  ["2.4k", "86"], ["1.9k", "54"], ["3.1k", "120"], ["980", "32"],
+  ["4.5k", "210"], ["1.2k", "41"], ["2.8k", "95"], ["3.6k", "143"],
+  ["1.5k", "67"], ["2.1k", "78"], ["5.2k", "264"], ["1.7k", "49"],
+];
+
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
@@ -103,6 +118,7 @@ function Index() {
       <ScrollProgress />
       <CursorGlow />
       <Hero />
+      <RatingsBar />
       <Marquee />
       <Stats />
       {SERVICES.map((s, i) => (
@@ -113,9 +129,29 @@ function Index() {
       <ProcessSection />
       <Testimonials />
       <ContactCTA />
+      <InstagramSection />
     </div>
   );
 }
+
+function RatingsBar() {
+  return (
+    <section className="border-y border-border/50 py-8 px-6">
+      <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+        {RATINGS.map(([name, score], i) => (
+          <Reveal key={name} delay={i * 90} variant="up" className="text-center">
+            <div className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{name}</div>
+            <div className="mt-2 flex items-center justify-center gap-2">
+              <span className="text-gold text-sm">★★★★★</span>
+              <span className="font-serif italic text-xl text-gold-gradient">{score}</span>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 
 function Hero() {
   const lines = ["Your Dream.", "Our Craft.", "Your Legacy."];
@@ -226,6 +262,7 @@ function Marquee() {
       <Reveal as="p" variant="blur" className="text-center text-xs tracking-[0.3em] uppercase text-muted-foreground mb-10">
         Trusted by <span className="text-gold">5,000+</span> startups in <span className="text-gold">82</span> countries
       </Reveal>
+      <p className="text-center text-[0.6rem] tracking-[0.35em] uppercase text-gold-deep mb-6">Pull to explore</p>
       <div className="relative">
         <div aria-hidden className="absolute inset-y-0 left-0 w-32 z-10 bg-gradient-to-r from-background to-transparent" />
         <div aria-hidden className="absolute inset-y-0 right-0 w-32 z-10 bg-gradient-to-l from-background to-transparent" />
@@ -298,10 +335,28 @@ function ServiceRow({ data, flip }: { data: (typeof SERVICES)[number]; flip: boo
                 <div className="w-14 h-14 rounded-full border border-gold/40 grid place-items-center text-gold font-serif italic">S</div>
                 <span className="text-6xl font-serif italic text-border">{data.no}</span>
               </div>
+              <div className="grid grid-cols-4 gap-2 my-6">
+                {[...Array(8)].map((_, i) => (
+                  <span
+                    key={i}
+                    className="aspect-square rounded-md border border-border/60 transition-transform duration-500 hover:scale-105"
+                    style={{ background: `linear-gradient(135deg, hsl(${38 + i * 4} 32% ${16 + (i % 3) * 6}%), hsl(${28 + i * 3} 24% 9%))` }}
+                  />
+                ))}
+              </div>
               <div>
-                <div className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-2">{data.kicker.split("—")[1]?.trim()}</div>
+                <div className="text-[0.65rem] tracking-[0.3em] uppercase text-muted-foreground mb-2">Industries Served</div>
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {INDUSTRIES.map((ind) => (
+                    <span key={ind} className="rounded-full border border-border px-3 py-1 text-[0.65rem] tracking-widest uppercase text-foreground/70 transition-colors hover:border-gold/50 hover:text-gold">
+                      {ind}
+                    </span>
+                  ))}
+                </div>
+                <div className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-1">{data.kicker.split("—")[1]?.trim()}</div>
                 <div className="font-serif italic text-3xl text-gold-gradient">{data.price}</div>
               </div>
+
             </div>
           </TiltCard>
         </Reveal>
@@ -394,7 +449,18 @@ function ProcessSection() {
             Four deliberate layers — from the first raw fiber of an idea to the finished, cared-for cloth. This is how a dream becomes a brand.
           </p>
         </Reveal>
+        <Reveal className="flex justify-center gap-3 mb-10">
+          {PROCESS.map(([n]) => (
+            <span
+              key={n}
+              className="w-12 h-12 rounded-full border border-border grid place-items-center text-xs tracking-widest text-muted-foreground transition-all duration-300 hover:border-gold/60 hover:text-gold"
+            >
+              {n}
+            </span>
+          ))}
+        </Reveal>
         <div className="grid md:grid-cols-4 gap-px bg-border rounded-2xl overflow-hidden">
+
           {PROCESS.map(([n, layer, title, body], i) => (
             <Reveal
               key={n}
@@ -425,23 +491,39 @@ function Testimonials() {
             <span className="text-gold">4.9</span> average · <span className="text-gold">5,000+</span> brands woven
           </p>
         </Reveal>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((t, i) => (
-            <Reveal key={t.who} delay={(i % 3) * 130} variant="scale">
-              <figure className="h-full rounded-2xl border border-border bg-card/40 p-8 card-lift hover:card-lift-hover">
-                <div className="text-5xl font-serif italic text-gold leading-none">"</div>
-                <blockquote className="mt-4 text-foreground/85 italic leading-relaxed">{t.q}</blockquote>
-                <figcaption className="mt-6 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full border border-gold/40 grid place-items-center text-xs tracking-widest text-gold">{t.i}</div>
-                  <div>
-                    <div className="text-sm">{t.who}</div>
-                    <div className="text-xs text-muted-foreground">{t.role}</div>
-                  </div>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
+        <div className="relative space-y-6">
+          <div aria-hidden className="absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-background to-transparent" />
+          <div aria-hidden className="absolute inset-y-0 right-0 w-24 z-10 bg-gradient-to-l from-background to-transparent" />
+          {[0, 1, 2].map((row) => {
+            const slice = TESTIMONIALS.slice(row * 2, row * 2 + 2).concat(TESTIMONIALS);
+            return (
+              <div
+                key={row}
+                className={`flex gap-6 w-max marquee-track ${
+                  row === 1 ? "animate-marquee-rev-slow" : row === 2 ? "animate-marquee-slow" : "animate-marquee-rev"
+                }`}
+              >
+                {[...slice, ...slice].map((t, i) => (
+                  <figure
+                    key={`${row}-${i}`}
+                    className="w-[340px] shrink-0 rounded-2xl border border-border bg-card/40 p-8 card-lift hover:card-lift-hover"
+                  >
+                    <div className="text-5xl font-serif italic text-gold leading-none">”</div>
+                    <blockquote className="mt-4 text-sm text-foreground/85 italic leading-relaxed">{t.q}</blockquote>
+                    <figcaption className="mt-6 flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full border border-gold/40 grid place-items-center text-xs tracking-widest text-gold">{t.i}</div>
+                      <div>
+                        <div className="text-sm">{t.who}</div>
+                        <div className="text-xs text-muted-foreground">{t.role}</div>
+                      </div>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            );
+          })}
         </div>
+
       </div>
     </section>
   );
