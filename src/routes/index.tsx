@@ -1,5 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CountUp, CursorGlow, Reveal, ScrollProgress, TiltCard } from "@/components/reveal";
+import {
+  CountUp,
+  CursorGlow,
+  GrainOverlay,
+  Magnetic,
+  Parallax,
+  Preloader,
+  Reveal,
+  ScrollProgress,
+  SplitText,
+  TiltCard,
+} from "@/components/reveal";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -87,6 +98,8 @@ const STATS = [
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      <Preloader />
+      <GrainOverlay />
       <ScrollProgress />
       <CursorGlow />
       <Hero />
@@ -115,6 +128,7 @@ function Hero() {
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vh] h-[70vh] rounded-full border border-gold/10 animate-spin-slow" />
 
         {/* woven thread lines that draw themselves in */}
+        <Parallax speed={0.12} className="absolute inset-0">
         <svg className="absolute inset-0 w-full h-full opacity-50" viewBox="0 0 1200 800" preserveAspectRatio="none">
           {[0, 1, 2].map((i) => (
             <path
@@ -136,6 +150,7 @@ function Hero() {
             </linearGradient>
           </defs>
         </svg>
+        </Parallax>
 
         {/* drifting gold motes */}
         {[...Array(14)].map((_, i) => (
@@ -155,22 +170,19 @@ function Hero() {
       <div className="relative text-center max-w-5xl">
         <h1 className="font-serif italic text-6xl md:text-8xl leading-[1.05] text-foreground">
           {lines.map((l, i) => (
-            <span
-              key={l}
-              className="block animate-rise-in"
-              style={{ animationDelay: `${0.15 + i * 0.18}s` }}
-            >
-              {l}
+            <span key={l} className="block">
+              <SplitText text={l} delay={900 + i * 260} stagger={38} />
             </span>
           ))}
         </h1>
         <p
           className="mt-10 tracking-[0.3em] text-xs uppercase text-muted-foreground animate-fade-up-soft"
-          style={{ animationDelay: "0.85s" }}
+          style={{ animationDelay: "1.7s" }}
         >
           Where entrepreneurs become brands
         </p>
-        <div className="mt-12 animate-fade-up-soft" style={{ animationDelay: "1s" }}>
+        <div className="mt-12 animate-fade-up-soft" style={{ animationDelay: "1.9s" }}>
+          <Magnetic>
           <Link to="/contact" className="btn-gold hover:btn-gold-hover relative overflow-hidden group">
             <span className="relative z-10">Start your Brand Story</span>
             <span
@@ -178,11 +190,12 @@ function Hero() {
               className="absolute inset-y-0 w-1/3 bg-white/30 blur-md animate-shimmer"
             />
           </Link>
+          </Magnetic>
         </div>
 
         <div
           className="mt-16 inline-flex items-center gap-4 rounded-full border border-border bg-card/40 backdrop-blur-sm px-5 py-2.5 animate-fade-up-soft"
-          style={{ animationDelay: "1.15s" }}
+          style={{ animationDelay: "2.1s" }}
         >
           <div className="flex -space-x-2">
             {[1, 2, 3, 4].map((i) => (
