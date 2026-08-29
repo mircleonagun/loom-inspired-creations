@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InstagramSection } from "@/components/instagram-section";
+import { BackToTop, RibbonMarquee, StickySplit, WordReveal } from "@/components/effects";
 import {
   CountUp,
   CursorGlow,
@@ -121,11 +122,25 @@ function Index() {
         <ServiceRow key={s.no} data={s} flip={i % 2 === 1} />
       ))}
       <Promises />
+      <RibbonMarquee
+        items={["Brand Identity", "Packaging", "Web Design", "Art Direction", "Motion", "Strategy"]}
+      />
       <Portfolio />
+      <StickySplit
+        eyebrow="Why Spacecodetech"
+        title={"Craft that holds\nits shape."}
+        blurb="Every mark we make is tested across the places your customers actually meet you — a shopfront, a shelf, a scroll. Nothing ships until it holds up in all three."
+        panels={[
+          { no: "01", title: "Strategy first", body: "We map positioning, audience and tone before a single shape is drawn." },
+          { no: "02", title: "Designed in systems", body: "Logos, type, colour and layout arrive as one kit, not a folder of files." },
+          { no: "03", title: "Built to scale", body: "Assets, templates and guidelines so your team keeps the thread intact." },
+        ]}
+      />
       <ProcessSection />
       <Testimonials />
       <ContactCTA />
       <InstagramSection />
+      <BackToTop />
     </div>
   );
 }
@@ -534,9 +549,10 @@ function ContactCTA() {
       <Reveal variant="blur" className="relative max-w-3xl mx-auto text-center">
         <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-6">Tie the first knot</p>
         <h2 className="font-serif italic text-5xl md:text-7xl">Let's weave your<br />brand story.</h2>
-        <p className="mt-8 text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          Tell us about your vision. Share a few details and our strategists will reply within 12 hours with the first threads of your brand.
-        </p>
+        <WordReveal
+          text="Tell us about your vision. Share a few details and our strategists will reply within 12 hours with the first threads of your brand."
+          className="mt-8 max-w-xl mx-auto leading-relaxed"
+        />
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link to="/contact" className="btn-gold hover:btn-gold-hover">Submit Your Brief</Link>
           <a href="mailto:hello@spacecodetech.com" className="btn-ghost-gold hover:bg-gold/10">Email Us</a>
