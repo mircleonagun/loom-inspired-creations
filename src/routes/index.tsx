@@ -122,11 +122,25 @@ function Index() {
         <ServiceRow key={s.no} data={s} flip={i % 2 === 1} />
       ))}
       <Promises />
+      <RibbonMarquee
+        items={["Brand Identity", "Packaging", "Web Design", "Art Direction", "Motion", "Strategy"]}
+      />
       <Portfolio />
+      <StickySplit
+        eyebrow="Why Spacecodetech"
+        title={"Craft that holds\nits shape."}
+        blurb="Every mark we make is tested across the places your customers actually meet you — a shopfront, a shelf, a scroll. Nothing ships until it holds up in all three."
+        panels={[
+          { no: "01", title: "Strategy first", body: "We map positioning, audience and tone before a single shape is drawn." },
+          { no: "02", title: "Designed in systems", body: "Logos, type, colour and layout arrive as one kit, not a folder of files." },
+          { no: "03", title: "Built to scale", body: "Assets, templates and guidelines so your team keeps the thread intact." },
+        ]}
+      />
       <ProcessSection />
       <Testimonials />
       <ContactCTA />
       <InstagramSection />
+      <BackToTop />
     </div>
   );
 }
