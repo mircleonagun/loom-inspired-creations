@@ -549,9 +549,10 @@ function ContactCTA() {
       <Reveal variant="blur" className="relative max-w-3xl mx-auto text-center">
         <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-6">Tie the first knot</p>
         <h2 className="font-serif italic text-5xl md:text-7xl">Let's weave your<br />brand story.</h2>
-        <p className="mt-8 text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          Tell us about your vision. Share a few details and our strategists will reply within 12 hours with the first threads of your brand.
-        </p>
+        <WordReveal
+          text="Tell us about your vision. Share a few details and our strategists will reply within 12 hours with the first threads of your brand."
+          className="mt-8 max-w-xl mx-auto leading-relaxed"
+        />
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link to="/contact" className="btn-gold hover:btn-gold-hover">Submit Your Brief</Link>
           <a href="mailto:hello@spacecodetech.com" className="btn-ghost-gold hover:bg-gold/10">Email Us</a>
