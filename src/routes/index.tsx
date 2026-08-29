@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InstagramSection } from "@/components/instagram-section";
+import { BackToTop, RibbonMarquee, StickySplit, WordReveal } from "@/components/effects";
 import {
   CountUp,
   CursorGlow,
