@@ -1,16 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site-chrome";
-import { Reveal, TiltCard, Magnetic, Parallax, CountUp } from "@/components/reveal";
+import { Reveal, TiltCard, Magnetic, Parallax } from "@/components/reveal";
 import { RibbonMarquee, StickySplit, BackToTop, WordReveal } from "@/components/effects";
 
 export const Route = createFileRoute("/services")({
   component: ServicesPage,
   head: () => ({
     meta: [
-      { title: "Services — Spacecodetech" },
-      { name: "description", content: "Brand identity, digital & web, packaging, and motion — the full weave of Spacecodetech's studio services." },
-      { property: "og:title", content: "Services — Spacecodetech" },
-      { property: "og:description", content: "The full weave of our studio services." },
+      { title: "Service Threads — Spacecodetech Studio" },
+      {
+        name: "description",
+        content:
+          "Brand identity, websites & apps, motion, marketing and AI intelligence — five service threads with transparent pricing from $69 and unlimited revisions.",
+      },
+      { property: "og:title", content: "Service Threads — Spacecodetech Studio" },
+      {
+        property: "og:description",
+        content: "Five service threads, transparent pricing, unlimited revisions.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/services" },
     ],
     links: [{ rel: "canonical", href: "/services" }],
@@ -20,104 +29,123 @@ export const Route = createFileRoute("/services")({
 const THREADS = [
   {
     no: "01",
-    kicker: "Thread — Brand Identity",
-    title: "Visual story systems.",
-    body: "Logo, brand kit, stationery, and guidelines. A cohesive visual language for founders who want to be remembered.",
-    items: ["Logo Systems", "Brand Guidelines", "Stationery", "Typography Systems", "Color Systems", "Unlimited Revisions"],
+    name: "Brand Identity",
+    tagline: "We craft your visual story",
+    body: "Logo systems, brand kits, stationery and full guidelines — a cohesive visual language that speaks before you do.",
+    items: ["Logo Systems", "Brand Guidelines", "Naming", "Stationery", "Art Direction", "Unlimited Revisions"],
     price: "from $69",
   },
   {
     no: "02",
-    kicker: "Thread — Digital & Web",
-    title: "Online presence, engineered.",
-    body: "Sites, storefronts, and product interfaces that carry your identity into every pixel a customer touches.",
-    items: ["Website Design", "Web Development", "E-Commerce", "Landing Pages", "CMS Integration", "Performance"],
-    price: "from $499",
+    name: "Websites & Apps",
+    tagline: "We build your digital home",
+    body: "Responsive sites and converting storefronts, engineered to feel as tactile and considered as fine linen.",
+    items: ["Responsive Web", "E-commerce", "UX / UI Design", "Design Systems", "CMS", "14-day Delivery"],
+    price: "from $599",
   },
   {
     no: "03",
-    kicker: "Thread — Packaging & Print",
-    title: "Tactile experiences.",
-    body: "Packaging, print collateral, and unboxing rituals your customers will screenshot, share, and remember.",
-    items: ["Packaging Design", "Print Collateral", "Editorial", "Mockups", "Production Ready", "Vendor Liaison"],
-    price: "from $199",
+    name: "Motion & Graphics",
+    tagline: "We make your brand move",
+    body: "Motion graphics, 3D reveals and high-end editing that turn a static identity into a living presence.",
+    items: ["Motion Graphics", "3D Modeling", "Social Reels", "Brand Reveals", "Editing", "12–24 hr Turnaround"],
+    price: "from $799/mo",
   },
   {
     no: "04",
-    kicker: "Thread — Motion & Content",
-    title: "Brand in motion.",
-    body: "Reels, product videos, and micro-animations that give your brand a heartbeat across every channel.",
-    items: ["Motion Reels", "Product Videos", "Micro-Animations", "Social Cutdowns", "Storyboarding", "Sound Design"],
-    price: "from $299",
+    name: "Marketing",
+    tagline: "We amplify your voice",
+    body: "Social strategy, performance marketing and campaigns run by a dedicated team woven into your brand.",
+    items: ["Social Strategy", "Email Marketing", "Google Ads", "SEO", "Content", "Dedicated Team"],
+    price: "from $249/mo",
+  },
+  {
+    no: "05",
+    name: "AI Intelligence",
+    tagline: "We decode your market",
+    body: "Sentiment analysis, predictive content calendars and live market monitoring — ahead of the curve before it shifts.",
+    items: ["Sentiment Analysis", "Market Monitoring", "Predictive Content", "Automation", "Crisis Alerts", "Insights"],
+    price: "from $197",
   },
 ];
 
+const CAPABILITIES = [
+  "Logo Design", "Brand Guidelines", "Packaging", "Naming", "Web Design", "E-commerce",
+  "UX / UI", "Design Systems", "Motion Graphics", "3D", "Social Media", "Email Marketing",
+  "SEO", "Google Ads", "Art Direction", "Copywriting", "Photography Direction", "AI Strategy",
+];
+
+const PROCESS = [
+  { no: "01", title: "Workshop", body: "We gather the raw fibers of your vision." },
+  { no: "02", title: "Design", body: "Threads are spun into a cohesive language." },
+  { no: "03", title: "Deliver", body: "Final assets woven with surgical precision." },
+  { no: "04", title: "Care", body: "We keep your brand ageing like fine textile." },
+];
+
 const BUNDLES = [
-  { name: "Seed", price: "$499", body: "Logo + core identity for founders launching their first brand.", items: ["Primary logo", "3 color palette", "Type system", "Basic guidelines"] },
-  { name: "Studio", price: "$1,499", body: "Full identity + website starter for growing brands.", items: ["Full identity system", "Brand book", "One-page website", "Stationery pack"], featured: true },
-  { name: "Legacy", price: "$3,999", body: "Complete brand + digital + packaging launch weave.", items: ["Complete identity", "Multi-page website", "Packaging system", "12-month aftercare"] },
+  {
+    name: "The Spark",
+    body: "A single, focused project to ignite your brand.",
+    price: "$69",
+    unit: "per project",
+    items: ["One deliverable track", "2 initial concepts", "Unlimited revisions", "48-hour kickoff", "Source files included"],
+  },
+  {
+    name: "The Weave",
+    body: "A complete brand build — identity through launch.",
+    price: "$599",
+    unit: "starting",
+    featured: true,
+    items: ["Full identity system", "Responsive website", "Brand guidelines", "Dedicated strategist", "14-day delivery", "Launch support"],
+  },
+  {
+    name: "The Atelier",
+    body: "An ongoing partnership that scales with you.",
+    price: "$249",
+    unit: "per month",
+    items: ["Everything in The Weave", "Monthly design hours", "Motion & social assets", "Priority support", "Quarterly strategy"],
+  },
 ];
 
-const INDUSTRIES = [
-  "Beauty & Skincare", "Fashion", "Food & Beverage", "Hospitality", "Fintech",
-  "SaaS", "Wellness", "Real Estate", "Education", "Non-Profit", "Events", "Agencies",
-];
-
-const DELIVERY = [
-  { no: "01", title: "Scoped in a day", body: "You send the brief, we return a scoped weave with fixed pricing and dates within 24 hours." },
-  { no: "02", title: "Designed in sprints", body: "Work lands in visible weekly milestones, so nothing disappears into a black box." },
-  { no: "03", title: "Revised without limits", body: "Every thread includes unlimited revision rounds inside the agreed direction." },
-  { no: "04", title: "Handed over cleanly", body: "Source files, guidelines, and a walkthrough recording — yours to keep forever." },
-];
-
-const FAQS = [
-  ["How fast can you start?", "Most threads begin within 48 hours of the brief being approved."],
-  ["Do you work with early founders?", "Yes — the Seed bundle exists precisely for a first, careful launch."],
-  ["Who owns the final files?", "You do. Full ownership and source files transfer on final delivery."],
-  ["Can I mix threads?", "Always. Most clients weave two or three threads into one engagement."],
+const FAQS: [string, string][] = [
+  ["How fast can you deliver?", "Most design requests and revisions turn around in 12–24 hours. A full identity takes 5–10 days, and a complete website launches in around 14 days."],
+  ["Do you really offer unlimited revisions?", "Yes. Inside the agreed direction you can keep refining until the work is right — no revision counters, no surprise invoices."],
+  ["What if I only need one thing?", "The Spark exists for exactly that: one focused deliverable, scoped and priced on its own."],
+  ["How does pricing work?", "Every thread has a transparent starting price. After your brief we return a fixed quote with dates before any work begins."],
+  ["Do you work with my industry?", "We have woven brands across beauty, fashion, food, hospitality, fintech, SaaS, wellness and more."],
+  ["What happens after launch?", "You keep source files and guidelines, and aftercare stays open for handover questions and small adjustments."],
 ];
 
 function ServicesPage() {
   return (
     <>
       <PageHero
-        kicker="What we weave"
-        title={<>Four <em className="text-gold-gradient not-italic">threads.</em> One loom.</>}
-        intro="Every project starts with the same loom — a considered process — and finishes with the thread you need most."
+        kicker="The Loom Capabilities"
+        title={<>Service <em className="text-gold-gradient not-italic">Threads.</em></>}
+        intro="We don't sell generic packages. We weave a visual taxonomy tailored to your market — every thread chosen with precision."
       />
-
-      <section className="py-14 px-6 border-b border-border/50">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          {[
-            { v: 5000, s: "+", l: "Projects woven" },
-            { v: 82, s: "", l: "Countries served" },
-            { v: 24, s: "h", l: "Brief turnaround" },
-            { v: 49, s: "", l: "Average rating", fmt: true },
-          ].map((s, i) => (
-            <Reveal key={s.l} delay={i * 90} variant="blur">
-              <div className="font-serif italic text-4xl md:text-5xl text-gold-gradient">
-                {s.fmt ? <>4.9</> : <><CountUp to={s.v} />{s.s}</>}
-              </div>
-              <div className="mt-2 text-[0.65rem] tracking-[0.25em] uppercase text-muted-foreground">{s.l}</div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
 
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
           {THREADS.map((t, i) => (
-            <Reveal key={t.no} delay={i * 110} variant={i % 2 === 0 ? "left" : "right"}>
+            <Reveal
+              key={t.no}
+              delay={i * 100}
+              variant={i % 2 === 0 ? "left" : "right"}
+              className={i === THREADS.length - 1 ? "md:col-span-2" : undefined}
+            >
               <TiltCard className="h-full">
                 <article className="group h-full rounded-3xl border border-border bg-card/40 backdrop-blur-sm p-10 flex flex-col justify-between card-lift hover:card-lift-hover">
                   <div>
                     <div className="flex items-start justify-between mb-6">
-                      <p className="text-xs tracking-[0.3em] uppercase text-gold-deep">{t.kicker}</p>
+                      <div>
+                        <p className="text-xs tracking-[0.3em] uppercase text-gold-deep">{t.tagline}</p>
+                        <h2 className="font-serif italic text-4xl mt-3">{t.name}</h2>
+                      </div>
                       <span className="text-5xl font-serif italic text-border transition-colors duration-500 group-hover:text-gold/40">
                         {t.no}
                       </span>
                     </div>
-                    <h2 className="font-serif italic text-4xl mb-4">{t.title}</h2>
                     <p className="text-muted-foreground leading-relaxed mb-6">{t.body}</p>
                     <ul className="grid grid-cols-2 gap-2 mb-8">
                       {t.items.map((item) => (
@@ -134,7 +162,7 @@ function ServicesPage() {
                       <div className="font-serif italic text-2xl text-gold">{t.price}</div>
                     </div>
                     <Magnetic>
-                      <Link to="/contact" className="btn-ghost-gold hover:bg-gold/10">Get quote ↗</Link>
+                      <Link to="/contact" className="btn-ghost-gold hover:bg-gold/10">Start a Brief ↗</Link>
                     </Magnetic>
                   </div>
                   <span className="mt-6 block h-px w-0 bg-gradient-to-r from-gold-deep via-gold to-transparent transition-all duration-700 group-hover:w-full" />
@@ -145,22 +173,29 @@ function ServicesPage() {
         </div>
       </section>
 
-      <RibbonMarquee
-        items={["Identity", "Web & Product", "Packaging", "Motion", "Art Direction", "Brand Strategy"]}
-      />
+      <section className="pt-8">
+        <Reveal variant="blur" className="text-center px-6">
+          <p className="text-xs tracking-[0.3em] uppercase text-gold-deep">Everything we can weave for you</p>
+        </Reveal>
+        <RibbonMarquee items={CAPABILITIES} />
+      </section>
 
-      <section className="py-20 px-6">
-        <div className="max-w-5xl mx-auto text-center">
-          <Reveal variant="blur">
-            <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">Industries served</p>
-            <h2 className="font-serif italic text-4xl md:text-5xl">Woven across every shelf.</h2>
+      <section className="py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <Reveal className="text-center mb-16" variant="blur">
+            <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">How the weave happens</p>
+            <h2 className="font-serif italic text-4xl md:text-5xl">A process, not a gamble.</h2>
           </Reveal>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            {INDUSTRIES.map((ind, i) => (
-              <Reveal key={ind} delay={i * 45} variant="scale">
-                <span className="inline-block rounded-full border border-border px-5 py-2 text-sm text-muted-foreground transition-all duration-300 hover:border-gold/60 hover:text-gold">
-                  {ind}
-                </span>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PROCESS.map((p, i) => (
+              <Reveal key={p.no} delay={i * 110} variant="up" className="h-full">
+                <div className="group h-full rounded-2xl border border-border bg-card/30 p-8 text-center card-lift hover:card-lift-hover">
+                  <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-gold/40 font-serif italic text-xl text-gold transition-colors duration-500 group-hover:bg-gold/10">
+                    {p.no}
+                  </div>
+                  <h3 className="font-serif italic text-2xl mt-6">{p.title}</h3>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.body}</p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -173,10 +208,10 @@ function ServicesPage() {
         </Parallax>
         <div className="relative max-w-6xl mx-auto">
           <Reveal className="text-center mb-16" variant="blur">
-            <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">Bundles</p>
-            <h2 className="font-serif italic text-5xl">Woven launch packages.</h2>
+            <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">Choose your weave</p>
+            <h2 className="font-serif italic text-5xl">Engagements that fit.</h2>
           </Reveal>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-6 items-stretch">
             {BUNDLES.map((b, i) => (
               <Reveal key={b.name} delay={i * 130} variant="up" className="h-full">
                 <div
@@ -187,15 +222,18 @@ function ServicesPage() {
                   }`}
                 >
                   {b.featured && (
-                    <div className="text-[0.6rem] tracking-[0.3em] uppercase text-gold mb-4">Most Chosen</div>
+                    <div className="text-[0.6rem] tracking-[0.3em] uppercase text-gold mb-4">✦ Most Popular</div>
                   )}
                   <h3 className="font-serif italic text-3xl">{b.name}</h3>
-                  <div className="font-serif italic text-5xl text-gold-gradient mt-4">{b.price}</div>
-                  <p className="text-sm text-muted-foreground mt-4 mb-8">{b.body}</p>
-                  <ul className="space-y-2 mb-8">
+                  <p className="text-sm text-muted-foreground mt-3">{b.body}</p>
+                  <div className="mt-6 flex items-baseline gap-2">
+                    <span className="font-serif italic text-5xl text-gold-gradient">{b.price}</span>
+                    <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{b.unit}</span>
+                  </div>
+                  <ul className="space-y-2 mt-8 mb-8">
                     {b.items.map((item) => (
-                      <li key={item} className="flex items-center gap-2 text-sm">
-                        <span className="text-gold">✦</span>
+                      <li key={item} className="flex items-start gap-2 text-sm">
+                        <span className="text-gold leading-6">✦</span>
                         {item}
                       </li>
                     ))}
@@ -205,49 +243,35 @@ function ServicesPage() {
                       to="/contact"
                       className={b.featured ? "btn-gold hover:btn-gold-hover" : "btn-ghost-gold hover:bg-gold/10"}
                     >
-                      Choose {b.name}
+                      Get Started
                     </Link>
                   </Magnetic>
                 </div>
               </Reveal>
             ))}
           </div>
+          <Reveal>
+            <p className="mt-10 text-center text-sm text-muted-foreground">
+              All engagements include unlimited revisions, source files and lifelong aftercare.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       <StickySplit
-        eyebrow="How delivery works"
-        title="No black boxes, only looms."
-        blurb="Every engagement runs on the same rhythm so you always know what is being woven, when it lands, and what it costs."
-        panels={DELIVERY}
+        eyebrow="Loose threads"
+        title="Questions, answered."
+        blurb="Everything you need to know before we begin weaving. Still curious? We reply to every brief within 12 hours."
+        panels={FAQS.map(([q, a], i) => ({ no: String(i + 1).padStart(2, "0"), title: q, body: a }))}
       />
 
-      <section className="py-24 px-6 border-t border-border">
-        <div className="max-w-4xl mx-auto">
-          <Reveal className="text-center mb-12" variant="blur">
-            <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">Questions</p>
-            <h2 className="font-serif italic text-4xl md:text-5xl">Before you brief us.</h2>
-          </Reveal>
-          <div className="divide-y divide-border border-y border-border">
-            {FAQS.map(([q, a], i) => (
-              <Reveal key={q} delay={i * 90}>
-                <details className="group py-6">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-serif italic text-2xl">
-                    {q}
-                    <span className="text-gold transition-transform duration-300 group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-4 text-muted-foreground leading-relaxed">{a}</p>
-                </details>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 px-6">
+      <section className="py-28 px-6 border-t border-border">
         <div className="max-w-3xl mx-auto text-center">
           <Reveal variant="blur">
-            <h2 className="font-serif italic text-4xl md:text-5xl">Not sure which thread?</h2>
+            <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">Tie the first knot</p>
+            <h2 className="font-serif italic text-4xl md:text-5xl">
+              Let's weave the <em className="text-gold-gradient not-italic">right thread</em> for you.
+            </h2>
           </Reveal>
           <WordReveal
             text="Tell us the shape of your brand and we will recommend the right weave, the right pace, and the right budget."
@@ -255,7 +279,7 @@ function ServicesPage() {
           />
           <div className="mt-8">
             <Magnetic>
-              <Link to="/contact" className="btn-gold hover:btn-gold-hover">Talk to a strategist</Link>
+              <Link to="/contact" className="btn-gold hover:btn-gold-hover">Start Your Brief</Link>
             </Magnetic>
           </div>
         </div>
