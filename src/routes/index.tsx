@@ -77,10 +77,15 @@ const PROMISES = [
 ];
 
 const PORTFOLIO = [
-  { name: "Kapital Aesthetics", tag: "Gauze Texture", body: "Medical-grade minimalist branding for elite clinics.", hue: 45 },
-  { name: "The Watch Box", tag: "Leather Fold", body: "Bespoke leather packaging for horology enthusiasts.", hue: 30 },
-  { name: "Loom Silk", tag: "Silk Weave", body: "Pure silk garment brand identity and web experience.", hue: 60 },
+  { name: "Musiversal", tag: "Music Platform", body: "Unlimited studio-session booking platform — brand system and product web experience.", hue: 45, img: musiversalImg.url, href: "https://www.musiversal.com" },
+  { name: "Havenly", tag: "Interior Design", body: "Online interior design marketplace — conversion-focused UI and design storytelling.", hue: 30, img: havenlyImg.url, href: "https://havenly.com/" },
+  { name: "AfriTickets", tag: "Events & Ticketing", body: "Pan-African event ticketing platform with fast checkout and organiser dashboards.", hue: 60, img: afriticketsImg.url, href: "https://www.afritickets.com" },
+  { name: "Computer DR", tag: "IT Services", body: "Repair and managed IT services brand with a clear, trust-building service site.", hue: 200, img: computerdrImg.url, href: "https://computerdrllc.net/" },
+  { name: "Ovolo Group", tag: "Hospitality", body: "Boutique hotel group — bold, playful digital presence and booking journey.", hue: 340, img: ovoloImg.url, href: "https://ovologroup.com/" },
+  { name: "Objectif Lune", tag: "Enterprise Software", body: "Document automation software — clean enterprise UX and content architecture.", hue: 210, img: objectifluneImg.url, href: "https://www.objectiflune.com/" },
+  { name: "Alithya", tag: "Digital Consulting", body: "Global consultancy — scalable corporate web system across services and regions.", hue: 260, img: alithyaImg.url, href: "https://www.alithya.com/" },
 ];
+
 
 const TESTIMONIALS = [
   { q: "Spacecodetech didn't just design a logo; they wove a soul into our company. Every thread felt intentional and undeniably us.", who: "Elsa Castañares", role: "Founder, Silk & Soul", i: "EC" },
