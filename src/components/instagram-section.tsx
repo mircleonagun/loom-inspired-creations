@@ -1,6 +1,23 @@
 import { Reveal } from "@/components/reveal";
+import musiversalImg from "@/assets/work/musiversal.jpg.asset.json";
+import havenlyImg from "@/assets/work/havenly.jpg.asset.json";
+import afriticketsImg from "@/assets/work/afritickets.jpg.asset.json";
+import computerdrImg from "@/assets/work/computerdr.jpg.asset.json";
+import ovoloImg from "@/assets/work/ovolo.jpg.asset.json";
+import objectifluneImg from "@/assets/work/objectiflune.jpg.asset.json";
+import alithyaImg from "@/assets/work/alithya.jpg.asset.json";
 
-const IG_POSTS = [
+const SHOTS = [
+  musiversalImg.url,
+  havenlyImg.url,
+  afriticketsImg.url,
+  computerdrImg.url,
+  ovoloImg.url,
+  objectifluneImg.url,
+  alithyaImg.url,
+];
+
+const IG_POSTS: [string, string][] = [
   ["2.4k", "86"], ["1.9k", "54"], ["3.1k", "120"], ["980", "32"],
   ["4.5k", "210"], ["1.2k", "41"], ["2.8k", "95"], ["3.6k", "143"],
   ["1.5k", "67"], ["2.1k", "78"], ["5.2k", "264"], ["1.7k", "49"],
@@ -26,16 +43,13 @@ export function InstagramSection() {
           {IG_POSTS.map(([likes, comments], i) => (
             <Reveal key={i} delay={i * 40} variant="scale">
               <div className="group relative aspect-square overflow-hidden rounded-xl border border-border bg-card/40">
-                <div
-                  className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
-                  style={{
-                    background:
-                      i % 3 === 0
-                        ? "radial-gradient(circle at 30% 30%, oklch(0.82 0.14 82 / 22%), transparent 65%)"
-                        : i % 3 === 1
-                          ? "linear-gradient(140deg, oklch(0.82 0.14 82 / 14%), transparent 70%)"
-                          : "radial-gradient(circle at 70% 70%, oklch(0.82 0.14 82 / 16%), transparent 65%)",
-                  }}
+                <img
+                  src={SHOTS[i % SHOTS.length]}
+                  alt="Spacecodetech client project preview"
+                  loading="lazy"
+                  width={912}
+                  height={512}
+                  className="absolute inset-0 h-full w-full object-cover object-top opacity-80 transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 grid place-items-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-background/70">
                   <div className="flex items-center gap-5 text-xs tracking-widest text-gold">
