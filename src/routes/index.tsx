@@ -29,15 +29,16 @@ export const Route = createFileRoute("/")({
 });
 
 const CLIENTS = [
-  { name: "Kapital Aesthetics", loc: "UAE" },
-  { name: "The Watch Box", loc: "UK" },
-  { name: "Elegant Curls", loc: "USA" },
-  { name: "The Edit Studio", loc: "AUS" },
-  { name: "Meridian Group", loc: "SGP" },
-  { name: "Studio Forma", loc: "ITA" },
-  { name: "Aoba Tea", loc: "JPN" },
-  { name: "Cedar & Co.", loc: "CAN" },
+  { name: "Musiversal", loc: "USA" },
+  { name: "Havenly", loc: "USA" },
+  { name: "AfriTickets", loc: "NGA" },
+  { name: "Computer DR", loc: "USA" },
+  { name: "Ovolo Group", loc: "AUS" },
+  { name: "Objectif Lune", loc: "CAN" },
+  { name: "Alithya", loc: "CAN" },
+  { name: "Spacecodetech Labs", loc: "GLB" },
 ];
+
 
 const SERVICES = [
   {
