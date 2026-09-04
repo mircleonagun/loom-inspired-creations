@@ -429,17 +429,25 @@ function Portfolio() {
           </div>
           <Link to="/work" className="btn-ghost-gold hover:bg-gold/10">View all work ↗</Link>
         </Reveal>
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {PORTFOLIO.map((p, i) => (
-            <Reveal key={p.name} delay={i * 140} variant="up">
-              <article className="group cursor-pointer">
+            <Reveal key={p.name} delay={(i % 3) * 140} variant="up">
+              <a href={p.href} target="_blank" rel="noreferrer" className="group block">
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border card-lift group-hover:card-lift-hover">
                   <div
-                    className="absolute inset-0 transition-transform duration-[900ms] ease-out group-hover:scale-110"
+                    className="absolute inset-0"
                     style={{ background: `radial-gradient(circle at 30% 30%, hsl(${p.hue} 30% 25%), hsl(${p.hue} 40% 8%))` }}
                   />
+                  <img
+                    src={p.img}
+                    alt={`${p.name} website design by Spacecodetech`}
+                    loading="lazy"
+                    width={912}
+                    height={512}
+                    className="absolute inset-0 h-full w-full object-cover object-top opacity-85 transition-all duration-[900ms] ease-out group-hover:scale-110 group-hover:opacity-100"
+                  />
                   <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,0.03) 4px 5px)" }} />
-                  <div aria-hidden className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
                   <div className="absolute bottom-6 left-6 right-6 transition-transform duration-500 group-hover:-translate-y-1">
                     <div className="text-[0.65rem] tracking-[0.3em] uppercase text-gold mb-2">{p.tag}</div>
                     <div className="font-serif italic text-2xl">{p.name}</div>
@@ -447,10 +455,11 @@ function Portfolio() {
                   </div>
                 </div>
                 <p className="mt-4 text-sm text-muted-foreground">{p.body}</p>
-              </article>
+              </a>
             </Reveal>
           ))}
         </div>
+
       </div>
     </section>
   );
