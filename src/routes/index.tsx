@@ -1,6 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { InstagramSection } from "@/components/instagram-section";
 import { BackToTop, RibbonMarquee, StickySplit, WordReveal } from "@/components/effects";
+import musiversalImg from "@/assets/work/musiversal.jpg.asset.json";
+import havenlyImg from "@/assets/work/havenly.jpg.asset.json";
+import afriticketsImg from "@/assets/work/afritickets.jpg.asset.json";
+import computerdrImg from "@/assets/work/computerdr.jpg.asset.json";
+import ovoloImg from "@/assets/work/ovolo.jpg.asset.json";
+import objectifluneImg from "@/assets/work/objectiflune.jpg.asset.json";
+import alithyaImg from "@/assets/work/alithya.jpg.asset.json";
+
 import {
   CountUp,
   CursorGlow,
@@ -29,15 +37,16 @@ export const Route = createFileRoute("/")({
 });
 
 const CLIENTS = [
-  { name: "Kapital Aesthetics", loc: "UAE" },
-  { name: "The Watch Box", loc: "UK" },
-  { name: "Elegant Curls", loc: "USA" },
-  { name: "The Edit Studio", loc: "AUS" },
-  { name: "Meridian Group", loc: "SGP" },
-  { name: "Studio Forma", loc: "ITA" },
-  { name: "Aoba Tea", loc: "JPN" },
-  { name: "Cedar & Co.", loc: "CAN" },
+  { name: "Musiversal", loc: "USA" },
+  { name: "Havenly", loc: "USA" },
+  { name: "AfriTickets", loc: "NGA" },
+  { name: "Computer DR", loc: "USA" },
+  { name: "Ovolo Group", loc: "AUS" },
+  { name: "Objectif Lune", loc: "CAN" },
+  { name: "Alithya", loc: "CAN" },
+  { name: "Spacecodetech Labs", loc: "GLB" },
 ];
+
 
 const SERVICES = [
   {
@@ -76,10 +85,15 @@ const PROMISES = [
 ];
 
 const PORTFOLIO = [
-  { name: "Kapital Aesthetics", tag: "Gauze Texture", body: "Medical-grade minimalist branding for elite clinics.", hue: 45 },
-  { name: "The Watch Box", tag: "Leather Fold", body: "Bespoke leather packaging for horology enthusiasts.", hue: 30 },
-  { name: "Loom Silk", tag: "Silk Weave", body: "Pure silk garment brand identity and web experience.", hue: 60 },
+  { name: "Musiversal", tag: "Music Platform", body: "Unlimited studio-session booking platform — brand system and product web experience.", hue: 45, img: musiversalImg.url, href: "https://www.musiversal.com" },
+  { name: "Havenly", tag: "Interior Design", body: "Online interior design marketplace — conversion-focused UI and design storytelling.", hue: 30, img: havenlyImg.url, href: "https://havenly.com/" },
+  { name: "AfriTickets", tag: "Events & Ticketing", body: "Pan-African event ticketing platform with fast checkout and organiser dashboards.", hue: 60, img: afriticketsImg.url, href: "https://www.afritickets.com" },
+  { name: "Computer DR", tag: "IT Services", body: "Repair and managed IT services brand with a clear, trust-building service site.", hue: 200, img: computerdrImg.url, href: "https://computerdrllc.net/" },
+  { name: "Ovolo Group", tag: "Hospitality", body: "Boutique hotel group — bold, playful digital presence and booking journey.", hue: 340, img: ovoloImg.url, href: "https://ovologroup.com/" },
+  { name: "Objectif Lune", tag: "Enterprise Software", body: "Document automation software — clean enterprise UX and content architecture.", hue: 210, img: objectifluneImg.url, href: "https://www.objectiflune.com/" },
+  { name: "Alithya", tag: "Digital Consulting", body: "Global consultancy — scalable corporate web system across services and regions.", hue: 260, img: alithyaImg.url, href: "https://www.alithya.com/" },
 ];
+
 
 const TESTIMONIALS = [
   { q: "Spacecodetech didn't just design a logo; they wove a soul into our company. Every thread felt intentional and undeniably us.", who: "Elsa Castañares", role: "Founder, Silk & Soul", i: "EC" },
@@ -415,17 +429,25 @@ function Portfolio() {
           </div>
           <Link to="/work" className="btn-ghost-gold hover:bg-gold/10">View all work ↗</Link>
         </Reveal>
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {PORTFOLIO.map((p, i) => (
-            <Reveal key={p.name} delay={i * 140} variant="up">
-              <article className="group cursor-pointer">
+            <Reveal key={p.name} delay={(i % 3) * 140} variant="up">
+              <a href={p.href} target="_blank" rel="noreferrer" className="group block">
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border card-lift group-hover:card-lift-hover">
                   <div
-                    className="absolute inset-0 transition-transform duration-[900ms] ease-out group-hover:scale-110"
+                    className="absolute inset-0"
                     style={{ background: `radial-gradient(circle at 30% 30%, hsl(${p.hue} 30% 25%), hsl(${p.hue} 40% 8%))` }}
                   />
+                  <img
+                    src={p.img}
+                    alt={`${p.name} website design by Spacecodetech`}
+                    loading="lazy"
+                    width={912}
+                    height={512}
+                    className="absolute inset-0 h-full w-full object-cover object-top opacity-85 transition-all duration-[900ms] ease-out group-hover:scale-110 group-hover:opacity-100"
+                  />
                   <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,0.03) 4px 5px)" }} />
-                  <div aria-hidden className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
                   <div className="absolute bottom-6 left-6 right-6 transition-transform duration-500 group-hover:-translate-y-1">
                     <div className="text-[0.65rem] tracking-[0.3em] uppercase text-gold mb-2">{p.tag}</div>
                     <div className="font-serif italic text-2xl">{p.name}</div>
@@ -433,10 +455,11 @@ function Portfolio() {
                   </div>
                 </div>
                 <p className="mt-4 text-sm text-muted-foreground">{p.body}</p>
-              </article>
+              </a>
             </Reveal>
           ))}
         </div>
+
       </div>
     </section>
   );
