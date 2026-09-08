@@ -1,5 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site-chrome";
+import musiversalImg from "@/assets/work/musiversal.jpg.asset.json";
+import havenlyImg from "@/assets/work/havenly.jpg.asset.json";
+import afriticketsImg from "@/assets/work/afritickets.jpg.asset.json";
+import computerdrImg from "@/assets/work/computerdr.jpg.asset.json";
+import ovoloImg from "@/assets/work/ovolo.jpg.asset.json";
+import objectifluneImg from "@/assets/work/objectiflune.jpg.asset.json";
+import alithyaImg from "@/assets/work/alithya.jpg.asset.json";
 
 export const Route = createFileRoute("/work")({
   component: WorkPage,
