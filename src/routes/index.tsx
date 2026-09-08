@@ -8,6 +8,9 @@ import computerdrImg from "@/assets/work/computerdr.jpg.asset.json";
 import ovoloImg from "@/assets/work/ovolo.jpg.asset.json";
 import objectifluneImg from "@/assets/work/objectiflune.jpg.asset.json";
 import alithyaImg from "@/assets/work/alithya.jpg.asset.json";
+import brandIdentityImg from "@/assets/services/brand-identity.jpg";
+import digitalWebImg from "@/assets/services/digital-web.jpg";
+import packagingPrintImg from "@/assets/services/packaging-print.jpg";
 
 import {
   CountUp,
