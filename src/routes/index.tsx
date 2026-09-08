@@ -8,6 +8,9 @@ import computerdrImg from "@/assets/work/computerdr.jpg.asset.json";
 import ovoloImg from "@/assets/work/ovolo.jpg.asset.json";
 import objectifluneImg from "@/assets/work/objectiflune.jpg.asset.json";
 import alithyaImg from "@/assets/work/alithya.jpg.asset.json";
+import brandIdentityImg from "@/assets/services/brand-identity.jpg";
+import digitalWebImg from "@/assets/services/digital-web.jpg";
+import packagingPrintImg from "@/assets/services/packaging-print.jpg";
 
 import {
   CountUp,
@@ -56,6 +59,7 @@ const SERVICES = [
     body: "Logo, brand kit, stationery, and guidelines. A cohesive visual language that speaks before you say a word.",
     items: ["Logo Systems", "Brand Guidelines", "Stationery", "Unlimited Revisions"],
     price: "from $69",
+    img: brandIdentityImg,
   },
   {
     no: "02",
@@ -64,6 +68,7 @@ const SERVICES = [
     body: "Sites, storefronts, and interfaces that carry your identity into every pixel a customer touches.",
     items: ["Website Design", "E-Commerce", "Landing Pages", "Web Systems"],
     price: "from $499",
+    img: digitalWebImg,
   },
   {
     no: "03",
@@ -72,6 +77,7 @@ const SERVICES = [
     body: "Packaging, print collateral, and unboxing rituals your customers will screenshot, share, and remember.",
     items: ["Packaging Design", "Print Collateral", "Mockups", "Production Ready"],
     price: "from $199",
+    img: packagingPrintImg,
   },
 ];
 
@@ -360,14 +366,16 @@ function ServiceRow({ data, flip }: { data: (typeof SERVICES)[number]; flip: boo
                 <div className="w-14 h-14 rounded-full border border-gold/40 grid place-items-center text-gold font-serif italic">S</div>
                 <span className="text-6xl font-serif italic text-border">{data.no}</span>
               </div>
-              <div className="grid grid-cols-4 gap-2 my-6">
-                {[...Array(8)].map((_, i) => (
-                  <span
-                    key={i}
-                    className="aspect-square rounded-md border border-border/60 transition-transform duration-500 hover:scale-105"
-                    style={{ background: `linear-gradient(135deg, hsl(${38 + i * 4} 32% ${16 + (i % 3) * 6}%), hsl(${28 + i * 3} 24% 9%))` }}
-                  />
-                ))}
+              <div className="relative my-6 overflow-hidden rounded-2xl border border-border/60 group">
+                <img
+                  src={data.img}
+                  alt={data.kicker}
+                  loading="lazy"
+                  width={1024}
+                  height={1024}
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
               </div>
               <div>
                 <div className="text-[0.65rem] tracking-[0.3em] uppercase text-muted-foreground mb-2">Industries Served</div>
