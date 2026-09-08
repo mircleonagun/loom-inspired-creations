@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import logoAsset from "@/assets/logo-icon-gold.png.asset.json";
 
 const NAV = [
   { label: "Work", to: "/work" },
@@ -11,13 +12,22 @@ const NAV = [
 
 export function Logo() {
   return (
-    <div className="flex flex-col items-start leading-none">
-      <span className="font-serif italic text-2xl tracking-wide text-gold-gradient">
-        Spacecodetech
-      </span>
-      <span className="text-[0.55rem] tracking-[0.4em] text-muted-foreground mt-0.5">
-        BRAND · CODE · CRAFT
-      </span>
+    <div className="flex items-center gap-3 leading-none">
+      <img
+        src={logoAsset.url}
+        alt="Spacecodetech logo"
+        width={33}
+        height={28}
+        className="h-10 w-10 md:h-11 md:w-11 object-contain"
+      />
+      <div className="flex flex-col items-start">
+        <span className="font-serif italic text-2xl tracking-wide text-gold-gradient">
+          Spacecodetech
+        </span>
+        <span className="text-[0.55rem] tracking-[0.4em] text-muted-foreground mt-0.5">
+          BRAND · CODE · CRAFT
+        </span>
+      </div>
     </div>
   );
 }
