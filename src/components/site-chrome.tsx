@@ -16,8 +16,8 @@ export function Logo() {
       <img
         src={logoAsset.url}
         alt="Spacecodetech logo"
-        width={113}
-        height={113}
+        width={33}
+        height={28}
         className="h-10 w-10 md:h-11 md:w-11 object-contain"
       />
       <div className="flex flex-col items-start">
