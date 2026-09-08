@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import logoAsset from "@/assets/logo-gold.png.asset.json";
+import logoAsset from "@/assets/logo-icon-gold.png.asset.json";
 
 const NAV = [
   { label: "Work", to: "/work" },
