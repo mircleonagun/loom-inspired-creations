@@ -59,6 +59,7 @@ const SERVICES = [
     body: "Logo, brand kit, stationery, and guidelines. A cohesive visual language that speaks before you say a word.",
     items: ["Logo Systems", "Brand Guidelines", "Stationery", "Unlimited Revisions"],
     price: "from $69",
+    img: brandIdentityImg,
   },
   {
     no: "02",
@@ -67,6 +68,7 @@ const SERVICES = [
     body: "Sites, storefronts, and interfaces that carry your identity into every pixel a customer touches.",
     items: ["Website Design", "E-Commerce", "Landing Pages", "Web Systems"],
     price: "from $499",
+    img: digitalWebImg,
   },
   {
     no: "03",
@@ -75,6 +77,7 @@ const SERVICES = [
     body: "Packaging, print collateral, and unboxing rituals your customers will screenshot, share, and remember.",
     items: ["Packaging Design", "Print Collateral", "Mockups", "Production Ready"],
     price: "from $199",
+    img: packagingPrintImg,
   },
 ];
 
