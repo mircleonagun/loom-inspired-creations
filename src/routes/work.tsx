@@ -23,16 +23,16 @@ export const Route = createFileRoute("/work")({
 });
 
 const PROJECTS = [
-  { name: "Kapital Aesthetics", tag: "Identity · Web", body: "Medical-grade minimalist branding for elite aesthetic clinics.", industry: "Beauty", hue: 45 },
-  { name: "The Watch Box", tag: "Packaging", body: "Bespoke leather packaging for horology enthusiasts.", industry: "Retail", hue: 30 },
-  { name: "Elegant Curls", tag: "Identity", body: "Heritage-first branding celebrating textured hair rituals.", industry: "Beauty", hue: 20 },
-  { name: "The Edit Studio", tag: "Web · Print", body: "Editorial-led visual system for a boutique fashion studio.", industry: "Fashion", hue: 15 },
-  { name: "Meridian Group", tag: "Identity · Print", body: "Investor-grade identity for a multi-family office.", industry: "Prof. Services", hue: 200 },
-  { name: "Studio Forma", tag: "Identity", body: "Sculptural mark for a Milanese product design collective.", industry: "Design", hue: 340 },
-  { name: "Aoba Tea", tag: "Packaging", body: "Century-old tradition reimagined for a modern shelf.", industry: "F&B", hue: 130 },
-  { name: "Loom Silk", tag: "Identity · Web", body: "Pure silk garment brand identity and web experience.", industry: "Fashion", hue: 60 },
-  { name: "Cedar & Co.", tag: "Identity", body: "Warm, timber-rich system for an artisan carpentry brand.", industry: "Retail", hue: 25 },
+  { name: "Musiversal", tag: "Web · Platform", body: "Remote music-production marketplace connecting artists with world-class session musicians.", industry: "Music", link: "https://www.musiversal.com", img: musiversalImg.url },
+  { name: "Havenly", tag: "Web · E-Commerce", body: "Online interior-design experience pairing clients with professional designers.", industry: "Interior", link: "https://havenly.com/", img: havenlyImg.url },
+  { name: "AfriTickets", tag: "Web · Ticketing", body: "Event-ticketing platform for concerts, festivals, and experiences across Africa.", industry: "Events", link: "https://www.afritickets.com", img: afriticketsImg.url },
+  { name: "Computer DR", tag: "Identity · Web", body: "Brand and web presence for a full-service computer repair and IT support company.", industry: "Tech", link: "https://computerdrllc.net/", img: computerdrImg.url },
+  { name: "Ovolo Group", tag: "Identity · Web", body: "Hospitality-brand experience for a boutique hotel and lifestyle group.", industry: "Hospitality", link: "https://ovologroup.com/", img: ovoloImg.url },
+  { name: "Objectif Lune", tag: "Web · Software", body: "Digital experience for a customer-communications and document-automation software house.", industry: "Software", link: "https://www.objectiflune.com/", img: objectifluneImg.url },
+  { name: "Alithya", tag: "Web · Enterprise", body: "Enterprise digital presence for a North-American strategy and technology consulting firm.", industry: "Consulting", link: "https://www.alithya.com/", img: alithyaImg.url },
 ];
+
+const FILTERS = ["All", "Music", "Interior", "Events", "Tech", "Hospitality", "Software", "Consulting"];
 
 const FILTERS = ["All", "Beauty", "Fashion", "F&B", "Retail", "Prof. Services", "Design"];
 
