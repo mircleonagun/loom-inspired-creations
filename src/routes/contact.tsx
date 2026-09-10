@@ -53,9 +53,15 @@ function ContactPage() {
             <div>
               <div className="text-xs tracking-[0.3em] uppercase text-gold mb-3">Elsewhere</div>
               <div className="flex flex-wrap gap-2">
-                {["Instagram", "Behance", "Dribbble", "LinkedIn"].map((s) => (
-                  <a key={s} href="#" className="btn-ghost-gold hover:bg-gold/10 !text-xs">
-                    {s}
+                {[
+                  ["Instagram", "https://www.instagram.com/spacecode_tech"],
+                  ["Facebook", "https://web.facebook.com/profile.php?id=61567480205305"],
+                  ["Behance", "#"],
+                  ["Dribbble", "#"],
+                  ["LinkedIn", "#"],
+                ].map(([label, href]) => (
+                  <a key={label} href={href} target="_blank" rel="noreferrer" className="btn-ghost-gold hover:bg-gold/10 !text-xs">
+                    {label}
                   </a>
                 ))}
               </div>

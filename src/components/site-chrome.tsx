@@ -120,7 +120,8 @@ export function Footer() {
               ["Contact", "/contact"],
             ]],
             ["Elsewhere", [
-              ["Instagram", "#"],
+              ["Instagram", "https://www.instagram.com/spacecode_tech"],
+              ["Facebook", "https://web.facebook.com/profile.php?id=61567480205305"],
               ["Behance", "#"],
               ["Dribbble", "#"],
               ["LinkedIn", "#"],
