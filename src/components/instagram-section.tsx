@@ -29,9 +29,9 @@ export function InstagramSection() {
       <div className="max-w-6xl mx-auto">
         <Reveal variant="blur" className="text-center mb-12">
           <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">Follow the thread</p>
-          <h2 className="font-serif italic text-4xl md:text-5xl">@spacecodetech</h2>
+          <h2 className="font-serif italic text-4xl md:text-5xl">@spacecode_tech</h2>
           <a
-            href="https://instagram.com"
+            href="https://www.instagram.com/spacecode_tech?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="
             target="_blank"
             rel="noreferrer"
             className="mt-6 inline-block btn-ghost-gold hover:bg-gold/10"
