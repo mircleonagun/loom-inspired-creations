@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site-chrome";
-import silenceImage from "@/assets/journal/silence-of-white-space.jpg";
-import foundersImage from "@/assets/journal/founders-first-brand-brief.jpg";
-import packagingImage from "@/assets/journal/packaging-that-earns-shelf.jpg";
-import typographyImage from "@/assets/journal/typography-as-tone.jpg";
-import aftercareImage from "@/assets/journal/aftercare-is-a-strategy.jpg";
-import colorImage from "@/assets/journal/color-in-low-light.jpg";
-import namingImage from "@/assets/journal/naming-without-a-thesaurus.jpg";
+import silenceImage from "@/assets/journal/silence-of-white-space.jpg.asset.json";
+import foundersImage from "@/assets/journal/founders-first-brand-brief.jpg.asset.json";
+import packagingImage from "@/assets/journal/packaging-that-earns-shelf.jpg.asset.json";
+import typographyImage from "@/assets/journal/typography-as-tone.jpg.asset.json";
+import aftercareImage from "@/assets/journal/aftercare-is-a-strategy.jpg.asset.json";
+import colorImage from "@/assets/journal/color-in-low-light.jpg.asset.json";
+import namingImage from "@/assets/journal/naming-without-a-thesaurus.jpg.asset.json";
 
 export const Route = createFileRoute("/journal")({
   component: JournalPage,
