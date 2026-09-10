@@ -34,8 +34,6 @@ const PROJECTS = [
 
 const FILTERS = ["All", "Music", "Interior", "Events", "Tech", "Hospitality", "Software", "Consulting"];
 
-const FILTERS = ["All", "Beauty", "Fashion", "F&B", "Retail", "Prof. Services", "Design"];
-
 function WorkPage() {
   return (
     <>
@@ -57,10 +55,10 @@ function WorkPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PROJECTS.map((p) => (
-              <article key={p.name} className="group cursor-pointer">
+              <a key={p.name} href={p.link} target="_blank" rel="noreferrer" className="group cursor-pointer block">
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border">
-                  <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 30% 30%, hsl(${p.hue} 30% 25%), hsl(${p.hue} 40% 8%))` }} />
-                  <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,0.04) 4px 5px)" }} />
+                  <img src={p.img} alt={`${p.name} — ${p.tag}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
                   <div className="absolute top-4 right-4 text-[0.6rem] tracking-[0.3em] uppercase text-gold-soft border border-gold/40 rounded-full px-3 py-1 bg-background/40 backdrop-blur">
                     {p.industry}
                   </div>
