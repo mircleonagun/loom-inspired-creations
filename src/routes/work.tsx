@@ -68,7 +68,7 @@ function WorkPage() {
                   </div>
                 </div>
                 <p className="mt-4 text-sm text-muted-foreground">{p.body}</p>
-              </article>
+              </a>
             ))}
           </div>
         </div>
