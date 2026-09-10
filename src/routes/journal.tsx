@@ -1,5 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site-chrome";
+import silenceImage from "@/assets/journal/silence-of-white-space.jpg";
+import foundersImage from "@/assets/journal/founders-first-brand-brief.jpg";
+import packagingImage from "@/assets/journal/packaging-that-earns-shelf.jpg";
+import typographyImage from "@/assets/journal/typography-as-tone.jpg";
+import aftercareImage from "@/assets/journal/aftercare-is-a-strategy.jpg";
+import colorImage from "@/assets/journal/color-in-low-light.jpg";
+import namingImage from "@/assets/journal/naming-without-a-thesaurus.jpg";
 
 export const Route = createFileRoute("/journal")({
   component: JournalPage,
@@ -16,13 +23,13 @@ export const Route = createFileRoute("/journal")({
 });
 
 const POSTS = [
-  { slug: "silence-of-white-space", title: "The silence of white space", category: "Craft", date: "Apr 2, 2026", read: "6 min", excerpt: "Why we defend margins like a heritage tailor defends selvage.", hue: 40, featured: true },
-  { slug: "founders-first-brand-brief", title: "A founder's first brand brief", category: "Playbook", date: "Mar 21, 2026", read: "9 min", excerpt: "The five questions we ask before touching a single pixel.", hue: 30 },
-  { slug: "packaging-that-earns-shelf", title: "Packaging that earns the shelf", category: "Packaging", date: "Mar 10, 2026", read: "5 min", excerpt: "Three tactile decisions that turn boxes into rituals.", hue: 25 },
-  { slug: "typography-as-tone", title: "Typography as tone of voice", category: "Type", date: "Feb 26, 2026", read: "7 min", excerpt: "A serif is not a font. It is a posture.", hue: 60 },
-  { slug: "aftercare-is-a-strategy", title: "Aftercare is a strategy", category: "Business", date: "Feb 14, 2026", read: "4 min", excerpt: "Why the launch is the middle of the project, not the end.", hue: 15 },
-  { slug: "color-in-low-light", title: "Color in low light", category: "Craft", date: "Feb 3, 2026", read: "8 min", excerpt: "Testing your palette after sundown — a small ritual we swear by.", hue: 200 },
-  { slug: "naming-without-a-thesaurus", title: "Naming without a thesaurus", category: "Playbook", date: "Jan 22, 2026", read: "6 min", excerpt: "Twelve naming exercises that avoid the coffee-shop generator trap.", hue: 340 },
+  { slug: "silence-of-white-space", title: "The silence of white space", category: "Craft", date: "Apr 2, 2026", read: "6 min", excerpt: "Why we defend margins like a heritage tailor defends selvage.", image: silenceImage, featured: true },
+  { slug: "founders-first-brand-brief", title: "A founder's first brand brief", category: "Playbook", date: "Mar 21, 2026", read: "9 min", excerpt: "The five questions we ask before touching a single pixel.", image: foundersImage },
+  { slug: "packaging-that-earns-shelf", title: "Packaging that earns the shelf", category: "Packaging", date: "Mar 10, 2026", read: "5 min", excerpt: "Three tactile decisions that turn boxes into rituals.", image: packagingImage },
+  { slug: "typography-as-tone", title: "Typography as tone of voice", category: "Type", date: "Feb 26, 2026", read: "7 min", excerpt: "A serif is not a font. It is a posture.", image: typographyImage },
+  { slug: "aftercare-is-a-strategy", title: "Aftercare is a strategy", category: "Business", date: "Feb 14, 2026", read: "4 min", excerpt: "Why the launch is the middle of the project, not the end.", image: aftercareImage },
+  { slug: "color-in-low-light", title: "Color in low light", category: "Craft", date: "Feb 3, 2026", read: "8 min", excerpt: "Testing your palette after sundown — a small ritual we swear by.", image: colorImage },
+  { slug: "naming-without-a-thesaurus", title: "Naming without a thesaurus", category: "Playbook", date: "Jan 22, 2026", read: "6 min", excerpt: "Twelve naming exercises that avoid the coffee-shop generator trap.", image: namingImage },
 ];
 
 const CATEGORIES = ["All", "Craft", "Playbook", "Packaging", "Type", "Business"];
@@ -49,7 +56,16 @@ function JournalPage() {
 
           {/* Featured */}
           <article className="grid md:grid-cols-2 gap-8 mb-20 group cursor-pointer">
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-border" style={{ background: `radial-gradient(circle at 30% 30%, hsl(${featured.hue} 30% 25%), hsl(${featured.hue} 40% 8%))` }}>
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-border">
+              <img
+                src={featured.image.url}
+                alt={featured.title}
+                width={1024}
+                height={768}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
               <div className="absolute top-4 left-4 text-[0.6rem] tracking-[0.3em] uppercase text-gold border border-gold/40 rounded-full px-3 py-1 bg-background/40 backdrop-blur">
                 Featured
               </div>
@@ -69,8 +85,16 @@ function JournalPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {rest.map((p) => (
               <article key={p.slug} className="group cursor-pointer">
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-border mb-4" style={{ background: `radial-gradient(circle at 30% 30%, hsl(${p.hue} 30% 25%), hsl(${p.hue} 40% 8%))` }}>
-                  <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,0.03) 4px 5px)" }} />
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-border mb-4">
+                  <img
+                    src={p.image.url}
+                    alt={p.title}
+                    width={1024}
+                    height={768}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
                 </div>
                 <div className="text-xs tracking-widest uppercase text-gold-deep mb-2">
                   {p.category} · {p.date} · {p.read}
