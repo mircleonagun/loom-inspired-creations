@@ -126,7 +126,7 @@ export function Footer() {
               ["Dribbble", "#"],
               ["LinkedIn", "#"],
             ]],
-          ] as const
+          ] as [string, [string, string][]][]
         ).map(([title, items]) => (
           <div key={title}>
             <div className="text-xs tracking-[0.3em] uppercase text-gold mb-4">{title}</div>
