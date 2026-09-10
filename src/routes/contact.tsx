@@ -43,7 +43,7 @@ function ContactPage() {
             <div>
               <div className="text-xs tracking-[0.3em] uppercase text-gold mb-3">Studio</div>
               <p className="text-foreground/85 leading-relaxed">
-                Remote-first · Weavers in London, Lisbon, Bangalore, and NYC.
+                Plot I, Layout, UI Road, Sango, Adj. Ventura, beside Alelluyah Oil, Ibadan, Oyo State.
               </p>
             </div>
             <div>
@@ -80,7 +80,7 @@ function ContactPage() {
             ) : (
               <>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <Field label="Your name" name="name" placeholder="Amelia Voss" required />
+                  <Field label="Your name" name="name" placeholder="Miracle Onagun" required />
                   <Field label="Email" name="email" type="email" placeholder="you@studio.com" required />
                 </div>
                 <div className="grid md:grid-cols-2 gap-4">
