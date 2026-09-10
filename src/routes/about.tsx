@@ -30,9 +30,9 @@ const STATS = [
 ];
 
 const TEAM = [
-  { name: "Amelia Voss", role: "Founder · Creative Director", i: "AV", hue: 30 },
+  { name: "Miracle Onagun", role: "Founder · Creative Director", i: "MO", hue: 30 },
   { name: "Kian Reyes", role: "Head of Strategy", i: "KR", hue: 45 },
-  { name: "Noor Habib", role: "Design Lead", i: "NH", hue: 20 },
+  { name: "Timmy David", role: "Design Lead", i: "TD", hue: 20 },
   { name: "Theo Larsen", role: "Engineering Lead", i: "TL", hue: 200 },
   { name: "Sana Iyer", role: "Brand Producer", i: "SI", hue: 340 },
   { name: "Marco Devlin", role: "Motion Director", i: "MD", hue: 15 },
