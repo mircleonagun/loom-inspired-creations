@@ -1,15 +1,6 @@
 # spacecode
-
-I need this same website: https://loombranddesigns.com/
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://loom-inspired-creations.lovable.app
-
+This project was built with.
 ## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ea4cbb63-2381-4eed-86c6-9d926f5f8791).
-
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
 - **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
