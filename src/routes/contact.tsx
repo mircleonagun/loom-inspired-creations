@@ -56,9 +56,9 @@ function ContactPage() {
                 {[
                   ["Instagram", "https://www.instagram.com/spacecode_tech"],
                   ["Facebook", "https://web.facebook.com/profile.php?id=61567480205305"],
-                  ["Behance", "#"],
-                  ["Dribbble", "#"],
-                  ["LinkedIn", "#"],
+                  ["LinkedIn", "https://www.linkedin.com/in/miracle-onagun-ab1b2a174/"],
+                  ["WhatsApp", "https://wa.me/2347064280764"],
+                  ["GitHub", "https://github.com/mircleonagun?tab=repositories"],
                 ].map(([label, href]) => (
                   <a key={label} href={href} target="_blank" rel="noreferrer" className="btn-ghost-gold hover:bg-gold/10 !text-xs">
                     {label}

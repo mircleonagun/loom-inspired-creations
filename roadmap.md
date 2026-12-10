@@ -1,0 +1,3 @@
+- [x] Remove the standalone logo icon while keeping the Spacecodetech name.
+- [x] Add the supplied LinkedIn, WhatsApp, and GitHub links to the footer and contact page.
+- [x] Verify the updated links and preview.

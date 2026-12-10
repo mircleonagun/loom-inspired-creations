@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import logoAsset from "@/assets/logo-icon-gold.png.asset.json";
 
 const NAV = [
   { label: "Work", to: "/work" },
@@ -12,22 +11,13 @@ const NAV = [
 
 export function Logo() {
   return (
-    <div className="flex items-center gap-3 leading-none">
-      <img
-        src={logoAsset.url}
-        alt="Spacecodetech logo"
-        width={33}
-        height={28}
-        className="h-10 w-10 md:h-11 md:w-11 object-contain"
-      />
-      <div className="flex flex-col items-start">
-        <span className="font-serif italic text-2xl tracking-wide text-gold-gradient">
-          Spacecodetech
-        </span>
-        <span className="text-[0.55rem] tracking-[0.4em] text-muted-foreground mt-0.5">
-          BRAND · CODE · CRAFT
-        </span>
-      </div>
+    <div className="flex flex-col items-start leading-none">
+      <span className="font-serif italic text-2xl tracking-wide text-gold-gradient">
+        Spacecodetech
+      </span>
+      <span className="text-[0.55rem] tracking-[0.4em] text-muted-foreground mt-1">
+        BRAND · CODE · CRAFT
+      </span>
     </div>
   );
 }
@@ -122,9 +112,9 @@ export function Footer() {
             ["Elsewhere", [
               ["Instagram", "https://www.instagram.com/spacecode_tech"],
               ["Facebook", "https://web.facebook.com/profile.php?id=61567480205305"],
-              ["Behance", "#"],
-              ["Dribbble", "#"],
-              ["LinkedIn", "#"],
+              ["LinkedIn", "https://www.linkedin.com/in/miracle-onagun-ab1b2a174/"],
+              ["WhatsApp", "https://wa.me/2347064280764"],
+              ["GitHub", "https://github.com/mircleonagun?tab=repositories"],
             ]],
           ] as [string, [string, string][]][]
         ).map(([title, items]) => (
@@ -132,7 +122,7 @@ export function Footer() {
             <div className="text-xs tracking-[0.3em] uppercase text-gold mb-4">{title}</div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               {items.map(([label, href]) =>
-                href !== "#" ? (
+                href.startsWith("/") ? (
                   <li key={label}>
                     <Link to={href} className="hover:text-foreground transition">
                       {label}
@@ -140,7 +130,7 @@ export function Footer() {
                   </li>
                 ) : (
                   <li key={label}>
-                    <a href={href} className="hover:text-foreground transition">
+                    <a href={href} target="_blank" rel="noreferrer" className="hover:text-foreground transition">
                       {label}
                     </a>
                   </li>
