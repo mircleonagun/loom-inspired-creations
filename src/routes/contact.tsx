@@ -41,12 +41,6 @@ function ContactPage() {
               </a>
             </div>
             <div>
-              <div className="text-xs tracking-[0.3em] uppercase text-gold mb-3">Studio</div>
-              <p className="text-foreground/85 leading-relaxed">
-                Plot I, Layout, UI Road, Sango, Adj. Ventura, beside Alelluyah Oil, Ibadan, Oyo State.
-              </p>
-            </div>
-            <div>
               <div className="text-xs tracking-[0.3em] uppercase text-gold mb-3">Response time</div>
               <p className="text-foreground/85">Under 12 hours, Monday–Saturday.</p>
             </div>
