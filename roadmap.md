@@ -2,3 +2,4 @@
 - [x] Add the supplied LinkedIn, WhatsApp, and GitHub links to the footer and contact page.
 - [x] Verify the updated links and preview.
 - [x] Remove the office address from the contact page.
+- [ ] Add and verify a project inquiry form with service, budget, timeline, and project details.
