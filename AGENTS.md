@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep public inquiry validation in a shared Zod schema and persist submissions through a dedicated server function so browser submissions stay validated and storage private.

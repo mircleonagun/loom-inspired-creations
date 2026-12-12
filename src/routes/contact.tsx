@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site-chrome";
-import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { useServerFn } from "@tanstack/react-start";
+import { useState, type FormEvent } from "react";
+import { BUDGETS, contactInquirySchema, SERVICES, TIMELINES } from "@/lib/contact-inquiry-schema";
+import { submitContactInquiry } from "@/lib/contact-inquiry.functions";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -10,17 +14,61 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Start a brief with Spacecodetech. Share your vision and our strategists will reply within 12 hours." },
       { property: "og:title", content: "Contact — Spacecodetech" },
       { property: "og:description", content: "Tie the first knot." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "/contact" },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
   }),
 });
 
-const SERVICES = ["Brand Identity", "Digital & Web", "Packaging & Print", "Motion & Content", "Full launch weave", "Not sure yet"];
-const BUDGETS = ["$0 – $1k", "$1k – $5k", "$5k – $15k", "$15k+"];
-
 function ContactPage() {
-  const [sent, setSent] = useState(false);
+  const submitInquiry = useServerFn(submitContactInquiry);
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const getValue = (name: string) => {
+      const value = formData.get(name);
+      return typeof value === "string" ? value : "";
+    };
+    const parsed = contactInquirySchema.safeParse({
+      name: getValue("name"),
+      email: getValue("email"),
+      company: getValue("company"),
+      website: getValue("website"),
+      service: getValue("service"),
+      budget: getValue("budget"),
+      timeline: getValue("timeline"),
+      project_details: getValue("project_details"),
+      trap: getValue("trap"),
+    });
+
+    if (!parsed.success) {
+      setStatus("error");
+      setErrorMessage(parsed.error.issues[0]?.message ?? "Please check the form and try again.");
+      return;
+    }
+
+    setStatus("submitting");
+    setErrorMessage("");
+    try {
+      const result = await submitInquiry({ data: parsed.data });
+      if (!result.ok) {
+        setStatus("error");
+        setErrorMessage("We couldn't save your inquiry. Please try again.");
+        return;
+      }
+      form.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+      setErrorMessage("We couldn't send your inquiry. Please try again.");
+    }
+  }
 
   return (
     <>
@@ -64,18 +112,20 @@ function ContactPage() {
 
           {/* Form */}
           <form
-            className="rounded-3xl border border-border bg-card/40 backdrop-blur-sm p-8 md:p-10 space-y-6"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSent(true);
-            }}
+            className="relative rounded-3xl border border-border bg-card/40 p-8 space-y-6 backdrop-blur-sm md:p-10"
+            onSubmit={handleSubmit}
+            noValidate
+            aria-busy={status === "submitting"}
           >
-            {sent ? (
+            {status === "success" ? (
               <div className="py-16 text-center">
                 <div className="text-5xl font-serif italic text-gold-gradient mb-4">Thank you.</div>
                 <p className="text-muted-foreground max-w-sm mx-auto">
-                  Your brief is received. A strategist will be in touch within 12 hours with the first thread.
+                  Your inquiry has been received. A strategist will be in touch soon.
                 </p>
+                <Button type="button" variant="outline" className="mt-8" onClick={() => setStatus("idle")}>
+                  Send another inquiry
+                </Button>
               </div>
             ) : (
               <>
@@ -84,52 +134,39 @@ function ContactPage() {
                   <Field label="Email" name="email" type="email" placeholder="you@studio.com" required />
                 </div>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <Field label="Company" name="company" placeholder="Studio or brand" />
-                  <Field label="Website" name="site" placeholder="yourbrand.com" />
+                  <Field label="Company" name="company" placeholder="Studio or brand" maxLength={150} />
+                  <Field label="Website" name="website" placeholder="yourbrand.com" maxLength={500} />
                 </div>
 
-                <div>
-                  <label className="text-xs tracking-widest uppercase text-muted-foreground">Which thread?</label>
-                  <div className="flex flex-wrap gap-2 mt-3">
-                    {SERVICES.map((s) => (
-                      <label key={s} className="cursor-pointer">
-                        <input type="checkbox" className="peer sr-only" />
-                        <span className="btn-ghost-gold hover:bg-gold/10 peer-checked:bg-gold/20 peer-checked:text-foreground peer-checked:border-gold !text-xs">
-                          {s}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <SelectField label="Which thread?" name="service" options={SERVICES} />
+                  <SelectField label="Budget" name="budget" options={BUDGETS} />
                 </div>
 
-                <div>
-                  <label className="text-xs tracking-widest uppercase text-muted-foreground">Budget</label>
-                  <div className="flex flex-wrap gap-2 mt-3">
-                    {BUDGETS.map((b) => (
-                      <label key={b} className="cursor-pointer">
-                        <input type="radio" name="budget" className="peer sr-only" />
-                        <span className="btn-ghost-gold hover:bg-gold/10 peer-checked:bg-gold/20 peer-checked:text-foreground peer-checked:border-gold !text-xs">
-                          {b}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
+                <SelectField label="Timeline" name="timeline" options={TIMELINES} />
 
                 <div>
-                  <label className="text-xs tracking-widest uppercase text-muted-foreground">Tell us about the vision</label>
+                  <label htmlFor="inquiry-project_details" className="text-xs tracking-widest uppercase text-muted-foreground">Project details</label>
                   <textarea
-                    name="message"
+                    id="inquiry-project_details"
+                    name="project_details"
                     rows={5}
                     required
+                    maxLength={3000}
                     placeholder="Where you're headed, who it's for, what you've tried..."
-                    className="mt-3 w-full bg-background border border-border rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-gold"
+                    className="mt-3 w-full rounded-md border border-border bg-background px-4 py-3 text-sm focus:border-gold focus:outline-none"
                   />
                 </div>
 
-                <button type="submit" className="btn-gold hover:btn-gold-hover w-full">
-                  Submit Your Brief
-                </button>
+                <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
+                  <label htmlFor="inquiry-trap">Leave this field empty</label>
+                  <input id="inquiry-trap" name="trap" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
+
+                {status === "error" && <p role="alert" className="text-sm text-destructive">{errorMessage}</p>}
+                <Button type="submit" disabled={status === "submitting"} className="btn-gold hover:btn-gold-hover w-full">
+                  {status === "submitting" ? "Submitting…" : "Submit Your Brief"}
+                </Button>
                 <p className="text-xs text-center tracking-widest uppercase text-muted-foreground">
                   No commitment · Reply in under 12 hours
                 </p>
@@ -148,23 +185,54 @@ function Field({
   type = "text",
   placeholder,
   required,
+  maxLength,
 }: {
   label: string;
   name: string;
   type?: string;
   placeholder?: string;
   required?: boolean;
+  maxLength?: number;
 }) {
   return (
     <div>
-      <label className="text-xs tracking-widest uppercase text-muted-foreground">{label}</label>
+      <label htmlFor={`inquiry-${name}`} className="text-xs tracking-widest uppercase text-muted-foreground">{label}</label>
       <input
+        id={`inquiry-${name}`}
         type={type}
         name={name}
         placeholder={placeholder}
         required={required}
-        className="mt-3 w-full bg-background border border-border rounded-full px-4 py-3 text-sm focus:outline-none focus:border-gold"
+        maxLength={maxLength}
+        autoComplete={name === "name" ? "name" : name === "email" ? "email" : name === "company" ? "organization" : undefined}
+        className="mt-3 w-full rounded-md border border-border bg-background px-4 py-3 text-sm focus:border-gold focus:outline-none"
       />
+    </div>
+  );
+}
+
+function SelectField({
+  label,
+  name,
+  options,
+}: {
+  label: string;
+  name: "service" | "budget" | "timeline";
+  options: readonly string[];
+}) {
+  return (
+    <div>
+      <label htmlFor={`inquiry-${name}`} className="text-xs tracking-widest uppercase text-muted-foreground">{label}</label>
+      <select
+        id={`inquiry-${name}`}
+        name={name}
+        required
+        defaultValue=""
+        className="mt-3 w-full rounded-md border border-border bg-background px-4 py-3 text-sm text-foreground focus:border-gold focus:outline-none"
+      >
+        <option value="" disabled>Select an option</option>
+        {options.map((option) => <option key={option} value={option}>{option}</option>)}
+      </select>
     </div>
   );
 }
