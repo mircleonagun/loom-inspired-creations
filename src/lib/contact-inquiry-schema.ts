@@ -24,9 +24,15 @@ export const contactInquirySchema = z.object({
   email: z.string().trim().email("Enter a valid email address.").max(255, "Email must be 255 characters or fewer."),
   company: z.string().trim().max(150, "Company must be 150 characters or fewer."),
   website: z.string().trim().max(500, "Website must be 500 characters or fewer."),
-  service: z.enum(SERVICES, { error: "Choose a service." }),
-  budget: z.enum(BUDGETS, { error: "Choose a budget range." }),
-  timeline: z.enum(TIMELINES, { error: "Choose a timeline." }),
+  service: z.enum([...SERVICES] as [typeof SERVICES[number], ...typeof SERVICES[number][]], {
+    errorMap: () => ({ message: "Choose a service." }),
+  }),
+  budget: z.enum([...BUDGETS] as [typeof BUDGETS[number], ...typeof BUDGETS[number][]], {
+    errorMap: () => ({ message: "Choose a budget range." }),
+  }),
+  timeline: z.enum([...TIMELINES] as [typeof TIMELINES[number], ...typeof TIMELINES[number][]], {
+    errorMap: () => ({ message: "Choose a timeline." }),
+  }),
   project_details: z
     .string()
     .trim()

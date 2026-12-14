@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test";
 import { contactInquirySchema } from "./contact-inquiry-schema";
 
 const validInquiry = {
@@ -13,14 +12,16 @@ const validInquiry = {
   trap: "",
 };
 
-describe("contact inquiry validation", () => {
-  it("requires a service, budget, timeline, and project details", () => {
-    expect(contactInquirySchema.safeParse(validInquiry).success).toBe(true);
+function assert(condition: boolean, message: string): void {
+  if (!condition) throw new Error(message);
+}
 
-    for (const field of ["service", "budget", "timeline", "project_details"] as const) {
-      const incomplete = { ...validInquiry };
-      delete incomplete[field];
-      expect(contactInquirySchema.safeParse(incomplete).success).toBe(false);
-    }
-  });
-});
+assert(contactInquirySchema.safeParse(validInquiry).success, "A complete inquiry should pass validation.");
+
+for (const field of ["service", "budget", "timeline", "project_details"] as const) {
+  const incomplete: Record<string, unknown> = { ...validInquiry };
+  delete incomplete[field];
+  assert(!contactInquirySchema.safeParse(incomplete).success, `An inquiry without ${field} must fail validation.`);
+}
+
+console.log("Contact inquiry validation checks passed.");
