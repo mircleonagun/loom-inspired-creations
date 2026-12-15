@@ -125,29 +125,29 @@ function ServicesPage() {
         intro="We don't sell generic packages. We weave a visual taxonomy tailored to your market — every thread chosen with precision."
       />
 
-      <section className="py-20 px-6">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+      <section className="overflow-x-clip px-4 py-14 sm:px-6 sm:py-20">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-6">
           {THREADS.map((t, i) => (
             <Reveal
               key={t.no}
               delay={i * 100}
               variant={i % 2 === 0 ? "left" : "right"}
-              className={i === THREADS.length - 1 ? "md:col-span-2" : undefined}
+              className={i === THREADS.length - 1 ? "lg:col-span-2" : undefined}
             >
               <TiltCard className="h-full">
-                <article className="group h-full rounded-3xl border border-border bg-card/40 backdrop-blur-sm p-10 flex flex-col justify-between card-lift hover:card-lift-hover">
+                <article className="group h-full rounded-3xl border border-border bg-card/40 backdrop-blur-sm p-5 sm:p-8 xl:p-10 flex flex-col justify-between card-lift hover:card-lift-hover">
                   <div>
-                    <div className="flex items-start justify-between mb-6">
+                    <div className="flex items-start justify-between gap-2 mb-6">
                       <div>
                         <p className="text-xs tracking-[0.3em] uppercase text-gold-deep">{t.tagline}</p>
-                        <h2 className="font-serif italic text-4xl mt-3">{t.name}</h2>
+                        <h2 className="font-serif italic text-3xl sm:text-4xl mt-3">{t.name}</h2>
                       </div>
-                      <span className="text-5xl font-serif italic text-border transition-colors duration-500 group-hover:text-gold/40">
+                      <span className="shrink-0 text-3xl sm:text-5xl font-serif italic text-border transition-colors duration-500 group-hover:text-gold/40">
                         {t.no}
                       </span>
                     </div>
                     <p className="text-muted-foreground leading-relaxed mb-6">{t.body}</p>
-                    <ul className="grid grid-cols-2 gap-2 mb-8">
+                    <ul className="grid min-[400px]:grid-cols-2 gap-2 mb-8">
                       {t.items.map((item) => (
                         <li key={item} className="flex items-center gap-2 text-sm text-foreground/80">
                           <span className="w-1 h-1 rounded-full bg-gold transition-transform duration-300 group-hover:scale-150" />
@@ -156,13 +156,13 @@ function ServicesPage() {
                       ))}
                     </ul>
                   </div>
-                  <div className="flex items-center justify-between pt-6 border-t border-border">
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-border">
                     <div>
                       <div className="text-xs uppercase tracking-widest text-muted-foreground">Starting at</div>
                       <div className="font-serif italic text-2xl text-gold">{t.price}</div>
                     </div>
                     <Magnetic>
-                      <Link to="/contact" className="btn-ghost-gold hover:bg-gold/10">Start a Brief ↗</Link>
+                      <Link to="/contact" className="btn-ghost-gold min-h-11 hover:bg-gold/10">Start a Brief ↗</Link>
                     </Magnetic>
                   </div>
                   <span className="mt-6 block h-px w-0 bg-gradient-to-r from-gold-deep via-gold to-transparent transition-all duration-700 group-hover:w-full" />
@@ -173,7 +173,7 @@ function ServicesPage() {
         </div>
       </section>
 
-      <section className="pt-8">
+      <section className="overflow-x-clip pt-8">
         <Reveal variant="blur" className="text-center px-6">
           <p className="text-xs tracking-[0.3em] uppercase text-gold-deep">Everything we can weave for you</p>
         </Reveal>
@@ -211,13 +211,13 @@ function ServicesPage() {
             <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">Choose your weave</p>
             <h2 className="font-serif italic text-5xl">Engagements that fit.</h2>
           </Reveal>
-          <div className="grid md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {BUNDLES.map((b, i) => (
               <Reveal key={b.name} delay={i * 130} variant="up" className="h-full">
                 <div
-                  className={`h-full rounded-2xl p-10 flex flex-col card-lift hover:card-lift-hover ${
+                  className={`h-full rounded-2xl p-5 sm:p-8 xl:p-10 flex flex-col card-lift hover:card-lift-hover ${
                     b.featured
-                      ? "border-2 border-gold/60 bg-gradient-to-b from-gold/10 to-transparent md:-translate-y-3"
+                      ? "border-2 border-gold/60 bg-gradient-to-b from-gold/10 to-transparent lg:-translate-y-3"
                       : "border border-border bg-background"
                   }`}
                 >
@@ -226,7 +226,7 @@ function ServicesPage() {
                   )}
                   <h3 className="font-serif italic text-3xl">{b.name}</h3>
                   <p className="text-sm text-muted-foreground mt-3">{b.body}</p>
-                  <div className="mt-6 flex items-baseline gap-2">
+                  <div className="mt-6 flex flex-wrap items-baseline gap-2">
                     <span className="font-serif italic text-5xl text-gold-gradient">{b.price}</span>
                     <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{b.unit}</span>
                   </div>

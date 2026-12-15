@@ -1,0 +1,6 @@
+[build]
+  command = "bun run build"
+  publish = "dist/client"
+
+[dev]
+  targetPort = 8080

@@ -187,7 +187,7 @@ function RatingsBar() {
 function Hero() {
   const lines = ["Your Dream.", "Our Craft.", "Your Legacy."];
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-32 pb-20">
+    <section className="relative min-h-svh flex flex-col items-center justify-center px-4 pt-24 pb-12 sm:px-6 sm:pt-28 lg:pt-32 lg:pb-24">
       <div aria-hidden className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -left-40 top-1/3 w-[80vw] h-[2px] bg-gradient-to-r from-transparent via-gold/40 to-transparent blur-[1px] animate-glow-arc" />
         <div className="absolute -right-40 bottom-1/4 w-[70vw] h-[2px] bg-gradient-to-r from-transparent via-gold-deep/30 to-transparent blur-[1px] rotate-[6deg] animate-float-slow" />
@@ -235,7 +235,7 @@ function Hero() {
       </div>
 
       <div className="relative text-center max-w-5xl">
-        <h1 className="font-serif italic text-6xl md:text-8xl leading-[1.05] text-foreground">
+        <h1 className="font-serif italic text-[clamp(2.5rem,12vw,6rem)] leading-[1.05] text-foreground max-lg:[&_.animate-char-in]:animate-none motion-reduce:[&_.animate-char-in]:animate-none">
           {lines.map((l, i) => (
             <span key={l} className="block">
               <SplitText text={l} delay={900 + i * 260} stagger={38} />
@@ -243,12 +243,12 @@ function Hero() {
           ))}
         </h1>
         <p
-          className="mt-10 tracking-[0.3em] text-xs uppercase text-muted-foreground animate-fade-up-soft"
+          className="mt-6 sm:mt-10 tracking-[0.25em] sm:tracking-[0.3em] text-xs uppercase text-muted-foreground lg:motion-safe:animate-fade-up-soft"
           style={{ animationDelay: "1.7s" }}
         >
           Where entrepreneurs become brands
         </p>
-        <div className="mt-12 animate-fade-up-soft" style={{ animationDelay: "1.9s" }}>
+        <div className="mt-8 sm:mt-12 lg:motion-safe:animate-fade-up-soft" style={{ animationDelay: "1.9s" }}>
           <Magnetic>
           <Link to="/contact" className="btn-gold hover:btn-gold-hover relative overflow-hidden group">
             <span className="relative z-10">Start your Brand Story</span>
@@ -261,15 +261,15 @@ function Hero() {
         </div>
 
         <div
-          className="mt-16 inline-flex items-center gap-4 rounded-full border border-border bg-card/40 backdrop-blur-sm px-5 py-2.5 animate-fade-up-soft"
+          className="mt-9 sm:mt-16 inline-flex max-w-full items-center gap-2 sm:gap-4 rounded-full border border-border bg-card/40 backdrop-blur-sm px-3 sm:px-5 py-2.5 lg:motion-safe:animate-fade-up-soft"
           style={{ animationDelay: "2.1s" }}
         >
-          <div className="flex -space-x-2">
+          <div className="hidden sm:flex -space-x-2" aria-hidden>
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className="w-8 h-8 rounded-full border-2 border-background transition-transform duration-300 hover:scale-110" style={{ background: `linear-gradient(135deg, hsl(${30 + i * 10} 40% 60%), hsl(${20 + i * 8} 50% 40%))` }} />
             ))}
           </div>
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs">
             <span className="text-gold">★★★★★</span>
             <span className="text-muted-foreground">4.9 Stars</span>
             <span className="text-border">|</span>
@@ -278,7 +278,7 @@ function Hero() {
         </div>
       </div>
 
-      <div aria-hidden className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground">
+      <div aria-hidden className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:flex [@media(max-height:48rem)]:hidden flex-col items-center gap-2 text-muted-foreground">
         <span className="text-[0.6rem] tracking-[0.3em] uppercase">Scroll</span>
         <span className="w-[1px] h-10 bg-gradient-to-b from-gold/70 to-transparent animate-bob" />
       </div>
@@ -320,7 +320,7 @@ function Stats() {
     <section className="py-20 px-6">
       <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-px bg-border rounded-2xl overflow-hidden">
         {STATS.map((s, i) => (
-          <Reveal key={s.label} delay={i * 110} variant="up" className="bg-background px-6 py-10 text-center">
+          <Reveal key={s.label} delay={i * 110} variant="up" className="bg-background px-2 py-7 sm:px-6 sm:py-10 text-center">
             <div className="font-serif italic text-4xl md:text-5xl text-gold-gradient">
               {s.raw ? s.raw : <CountUp to={s.n} suffix={s.suffix} />}
             </div>
@@ -334,8 +334,8 @@ function Stats() {
 
 function ServiceRow({ data, flip }: { data: (typeof SERVICES)[number]; flip: boolean }) {
   return (
-    <section className="py-32 px-6">
-      <div className={`max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center ${flip ? "md:[&>*:first-child]:order-2" : ""}`}>
+    <section className="py-16 sm:py-24 lg:py-32 px-6">
+      <div className={`max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-16 items-center ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
         <Reveal variant={flip ? "right" : "left"}>
           <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-6">{data.kicker}</p>
           <h2 className="font-serif italic text-5xl md:text-6xl mb-6">{data.title}</h2>
@@ -360,7 +360,7 @@ function ServiceRow({ data, flip }: { data: (typeof SERVICES)[number]; flip: boo
         <Reveal variant={flip ? "left" : "right"} delay={120} className="relative aspect-square max-w-md mx-auto w-full">
           <div className="absolute inset-0 rounded-full bg-gradient-to-br from-gold/20 via-transparent to-transparent blur-3xl animate-pulse-glow" />
           <TiltCard className="relative h-full">
-            <div className="relative h-full rounded-3xl border border-border bg-card/40 backdrop-blur-sm p-10 flex flex-col justify-between overflow-hidden">
+            <div className="relative h-full rounded-3xl border border-border bg-card/40 backdrop-blur-sm p-5 sm:p-8 xl:p-10 flex flex-col justify-between overflow-hidden">
               <span aria-hidden className="absolute -top-1/2 left-0 h-[200%] w-1/4 bg-gradient-to-b from-transparent via-gold/10 to-transparent animate-shimmer" />
               <div className="flex justify-between items-start">
                 <div className="w-14 h-14 rounded-full border border-gold/40 grid place-items-center text-gold font-serif italic">S</div>
@@ -400,7 +400,7 @@ function ServiceRow({ data, flip }: { data: (typeof SERVICES)[number]; flip: boo
 
 function Promises() {
   return (
-    <section className="py-32 px-6 bg-muted/20">
+    <section className="py-16 sm:py-24 lg:py-32 px-6 bg-muted/20">
       <div className="max-w-6xl mx-auto">
         <Reveal variant="blur" className="text-center mb-20">
           <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">Why founders choose us</p>
@@ -428,7 +428,7 @@ function Promises() {
 
 function Portfolio() {
   return (
-    <section className="py-32 px-6">
+    <section className="py-16 sm:py-24 lg:py-32 px-6">
       <div className="max-w-6xl mx-auto">
         <Reveal className="flex items-end justify-between mb-16 flex-wrap gap-4">
           <div>
@@ -482,7 +482,7 @@ const PROCESS = [
 
 function ProcessSection() {
   return (
-    <section className="py-32 px-6 bg-muted/20">
+    <section className="py-16 sm:py-24 lg:py-32 px-6 bg-muted/20">
       <div className="max-w-6xl mx-auto">
         <Reveal variant="blur" className="text-center mb-20">
           <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">How we weave</p>
@@ -501,7 +501,7 @@ function ProcessSection() {
             </span>
           ))}
         </Reveal>
-        <div className="grid md:grid-cols-4 gap-px bg-border rounded-2xl overflow-hidden">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border rounded-2xl overflow-hidden">
 
           {PROCESS.map(([n, layer, title, body], i) => (
             <Reveal
@@ -524,7 +524,7 @@ function ProcessSection() {
 
 function Testimonials() {
   return (
-    <section className="py-32 px-6">
+    <section className="py-16 sm:py-24 lg:py-32 px-6">
       <div className="max-w-6xl mx-auto">
         <Reveal variant="blur" className="text-center mb-20">
           <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">Woven Voices</p>
@@ -533,37 +533,20 @@ function Testimonials() {
             <span className="text-gold">4.9</span> average · <span className="text-gold">5,000+</span> brands woven
           </p>
         </Reveal>
-        <div className="relative space-y-6">
-          <div aria-hidden className="absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-background to-transparent" />
-          <div aria-hidden className="absolute inset-y-0 right-0 w-24 z-10 bg-gradient-to-l from-background to-transparent" />
-          {[0, 1, 2].map((row) => {
-            const slice = TESTIMONIALS.slice(row * 2, row * 2 + 2).concat(TESTIMONIALS);
-            return (
-              <div
-                key={row}
-                className={`flex gap-6 w-max marquee-track ${
-                  row === 1 ? "animate-marquee-rev-slow" : row === 2 ? "animate-marquee-slow" : "animate-marquee-rev"
-                }`}
-              >
-                {[...slice, ...slice].map((t, i) => (
-                  <figure
-                    key={`${row}-${i}`}
-                    className="w-[340px] shrink-0 rounded-2xl border border-border bg-card/40 p-8 card-lift hover:card-lift-hover"
-                  >
-                    <div className="text-5xl font-serif italic text-gold leading-none">”</div>
-                    <blockquote className="mt-4 text-sm text-foreground/85 italic leading-relaxed">{t.q}</blockquote>
-                    <figcaption className="mt-6 flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full border border-gold/40 grid place-items-center text-xs tracking-widest text-gold">{t.i}</div>
-                      <div>
-                        <div className="text-sm">{t.who}</div>
-                        <div className="text-xs text-muted-foreground">{t.role}</div>
-                      </div>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            );
-          })}
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          {TESTIMONIALS.map((testimonial) => (
+            <figure key={testimonial.who} className="flex flex-col rounded-2xl border border-border bg-card/40 p-5 sm:p-8 card-lift hover:card-lift-hover">
+              <div aria-hidden className="text-5xl font-serif italic text-gold leading-none">”</div>
+              <blockquote className="mt-4 flex-1 text-sm text-foreground/85 italic leading-relaxed">{testimonial.q}</blockquote>
+              <figcaption className="mt-6 flex items-center gap-3">
+                <div aria-hidden className="size-10 shrink-0 rounded-full border border-gold/40 grid place-items-center text-xs tracking-widest text-gold">{testimonial.i}</div>
+                <div>
+                  <div className="text-sm">{testimonial.who}</div>
+                  <div className="text-xs text-muted-foreground">{testimonial.role}</div>
+                </div>
+              </figcaption>
+            </figure>
+          ))}
         </div>
 
       </div>
@@ -573,7 +556,7 @@ function Testimonials() {
 
 function ContactCTA() {
   return (
-    <section className="py-32 px-6 relative">
+    <section className="py-16 sm:py-24 lg:py-32 px-6 relative">
       <div aria-hidden className="absolute inset-0 pointer-events-none">
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vh] h-[60vh] rounded-full bg-gold/[0.06] blur-3xl animate-pulse-glow" />
       </div>

@@ -80,7 +80,7 @@ function AboutPage() {
           </div>
           <div className="grid md:grid-cols-2 gap-6">
             {VALUES.map(([t, b], i) => (
-              <div key={t} className="rounded-2xl border border-border p-10 bg-card/40">
+              <div key={t} className="rounded-2xl border border-border p-5 sm:p-8 lg:p-10 bg-card/40">
                 <div className="text-xs text-gold tracking-widest mb-4">0{i + 1}</div>
                 <h3 className="font-serif italic text-3xl mb-4">{t}</h3>
                 <p className="text-muted-foreground leading-relaxed">{b}</p>
