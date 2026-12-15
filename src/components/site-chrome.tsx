@@ -142,11 +142,6 @@ export function Footer() {
       </div>
       <div className="max-w-6xl mx-auto mt-14 pt-8 border-t border-border flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
         <div>© {new Date().getFullYear()} Spacecodetech. Woven with care.</div>
-        <div className="flex gap-6">
-          <a href="#" className="hover:text-gold">Privacy</a>
-          <a href="#" className="hover:text-gold">Cookies</a>
-          <a href="#" className="hover:text-gold">Terms</a>
-        </div>
       </div>
     </footer>
   );

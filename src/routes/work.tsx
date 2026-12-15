@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { PageHero } from "@/components/site-chrome";
 import musiversalImg from "@/assets/work/musiversal.jpg.asset.json";
 import havenlyImg from "@/assets/work/havenly.jpg.asset.json";
@@ -35,26 +36,35 @@ const PROJECTS = [
 const FILTERS = ["All", "Music", "Interior", "Events", "Tech", "Hospitality", "Software", "Consulting"];
 
 function WorkPage() {
+  const [industry, setIndustry] = useState("All");
+  const visibleProjects = PROJECTS.filter((project) => industry === "All" || project.industry === industry);
+
   return (
     <>
       <PageHero
         kicker="Portfolio Warp"
         title={<>Selected <em className="text-gold-gradient not-italic">fabrications.</em></>}
-        intro="Nine chapters from the studio archive. Each one a founder, a story, and a brand woven from the first raw fiber."
+        intro="Selected chapters from the studio archive. Each one a founder, a story, and a brand woven from the first raw fiber."
       />
 
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap gap-2 mb-12 justify-center">
-            {FILTERS.map((f) => (
-              <button key={f} className="btn-ghost-gold hover:bg-gold/10 !px-4 !py-2 text-xs">
-                {f}
+            {FILTERS.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                aria-pressed={industry === filter}
+                onClick={() => setIndustry(filter)}
+                className="btn-ghost-gold hover:bg-gold/10 aria-pressed:bg-gold/15 !px-4 !py-2 text-xs"
+              >
+                {filter}
               </button>
             ))}
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PROJECTS.map((p) => (
+            {visibleProjects.map((p) => (
               <a key={p.name} href={p.link} target="_blank" rel="noreferrer" className="group cursor-pointer block">
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border">
                   <img src={p.img} alt={`${p.name} — ${p.tag}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />

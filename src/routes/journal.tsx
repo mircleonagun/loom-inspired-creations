@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { PageHero } from "@/components/site-chrome";
 import silenceImage from "@/assets/journal/silence-of-white-space.jpg.asset.json";
 import foundersImage from "@/assets/journal/founders-first-brand-brief.jpg.asset.json";
@@ -35,7 +36,11 @@ const POSTS = [
 const CATEGORIES = ["All", "Craft", "Playbook", "Packaging", "Type", "Business"];
 
 function JournalPage() {
-  const [featured, ...rest] = POSTS;
+  const [category, setCategory] = useState("All");
+  const [featured] = POSTS;
+  const visiblePosts = POSTS.filter((post) =>
+    category === "All" ? !post.featured : post.category === category,
+  );
   return (
     <>
       <PageHero
@@ -47,44 +52,51 @@ function JournalPage() {
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap gap-2 mb-12 justify-center">
-            {CATEGORIES.map((c) => (
-              <button key={c} className="btn-ghost-gold hover:bg-gold/10 !px-4 !py-2 text-xs">
-                {c}
+            {CATEGORIES.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                aria-pressed={category === filter}
+                onClick={() => setCategory(filter)}
+                className="btn-ghost-gold hover:bg-gold/10 aria-pressed:bg-gold/15 !px-4 !py-2 text-xs"
+              >
+                {filter}
               </button>
             ))}
           </div>
 
           {/* Featured */}
-          <article className="grid md:grid-cols-2 gap-8 mb-20 group cursor-pointer">
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-border">
-              <img
-                src={featured.image.url}
-                alt={featured.title}
-                width={1024}
-                height={768}
-                loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
-              <div className="absolute top-4 left-4 text-[0.6rem] tracking-[0.3em] uppercase text-gold border border-gold/40 rounded-full px-3 py-1 bg-background/40 backdrop-blur">
-                Featured
+          {category === "All" && (
+            <article className="grid md:grid-cols-2 gap-8 mb-20 group">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-border">
+                <img
+                  src={featured.image.url}
+                  alt={featured.title}
+                  width={1024}
+                  height={768}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+                <div className="absolute top-4 left-4 text-[0.6rem] tracking-[0.3em] uppercase text-gold border border-gold/40 rounded-full px-3 py-1 bg-background/40 backdrop-blur">
+                  Featured
+                </div>
               </div>
-            </div>
-            <div className="flex flex-col justify-center">
-              <div className="text-xs tracking-widest uppercase text-gold-deep mb-4">
-                {featured.category} · {featured.date} · {featured.read}
+              <div className="flex flex-col justify-center">
+                <div className="text-xs tracking-widest uppercase text-gold-deep mb-4">
+                  {featured.category} · {featured.date} · {featured.read}
+                </div>
+                <h2 className="font-serif italic text-4xl md:text-5xl group-hover:text-gold-gradient mb-4">
+                  {featured.title}
+                </h2>
+                <p className="text-muted-foreground text-lg leading-relaxed mb-6">{featured.excerpt}</p>
               </div>
-              <h2 className="font-serif italic text-4xl md:text-5xl group-hover:text-gold-gradient mb-4">
-                {featured.title}
-              </h2>
-              <p className="text-muted-foreground text-lg leading-relaxed mb-6">{featured.excerpt}</p>
-              <div><span className="btn-ghost-gold hover:bg-gold/10">Read essay ↗</span></div>
-            </div>
-          </article>
+            </article>
+          )}
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {rest.map((p) => (
-              <article key={p.slug} className="group cursor-pointer">
+            {visiblePosts.map((p) => (
+              <article key={p.slug} className="group">
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-border mb-4">
                   <img
                     src={p.image.url}
@@ -111,15 +123,7 @@ function JournalPage() {
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-4">The dispatch</p>
           <h2 className="font-serif italic text-4xl md:text-5xl">Loomed into your inbox.</h2>
-          <p className="mt-4 text-muted-foreground">A monthly note. One essay, one project, one artifact. No noise.</p>
-          <form className="mt-8 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
-            <input
-              type="email"
-              placeholder="you@studio.com"
-              className="flex-1 bg-background border border-border rounded-full px-5 py-3 text-sm focus:outline-none focus:border-gold"
-            />
-            <button type="submit" className="btn-gold hover:btn-gold-hover">Subscribe</button>
-          </form>
+          <p className="mt-4 text-muted-foreground">Newsletter signups aren’t open yet.</p>
           <div className="mt-8">
             <Link to="/contact" className="text-xs tracking-widest uppercase text-muted-foreground hover:text-gold">
               Or start a brief instead ↗
