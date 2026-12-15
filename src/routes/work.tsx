@@ -56,14 +56,14 @@ function WorkPage() {
                 type="button"
                 aria-pressed={industry === filter}
                 onClick={() => setIndustry(filter)}
-                className="btn-ghost-gold hover:bg-gold/10 aria-pressed:bg-gold/15 !px-4 !py-2 text-xs"
+                className="btn-ghost-gold min-h-11 hover:bg-gold/10 aria-pressed:bg-gold/15 !px-4 !py-2 text-xs"
               >
                 {filter}
               </button>
             ))}
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleProjects.map((p) => (
               <a key={p.name} href={p.link} target="_blank" rel="noreferrer" className="group cursor-pointer block">
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border">

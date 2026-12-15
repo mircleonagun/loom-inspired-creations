@@ -60,11 +60,11 @@ function ProcessPage() {
       />
 
       <section className="py-20 px-6">
-        <div className="max-w-4xl mx-auto space-y-24">
+        <div className="max-w-4xl mx-auto space-y-14 md:space-y-24">
           {LAYERS.map((l, idx) => (
-            <div key={l.n} className="relative grid md:grid-cols-[120px_1fr] gap-8 md:gap-12">
+            <div key={l.n} className="relative grid md:grid-cols-[120px_1fr] gap-4 md:gap-12">
               <div className="relative">
-                <div className="font-serif italic text-7xl text-gold-gradient">{l.n}</div>
+                <div className="font-serif italic text-5xl md:text-7xl text-gold-gradient">{l.n}</div>
                 {idx < LAYERS.length - 1 && (
                   <div className="hidden md:block absolute top-24 left-6 bottom-[-6rem] w-px bg-gradient-to-b from-gold/60 to-transparent" />
                 )}

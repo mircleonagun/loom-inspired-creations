@@ -58,7 +58,7 @@ function JournalPage() {
                 type="button"
                 aria-pressed={category === filter}
                 onClick={() => setCategory(filter)}
-                className="btn-ghost-gold hover:bg-gold/10 aria-pressed:bg-gold/15 !px-4 !py-2 text-xs"
+                className="btn-ghost-gold min-h-11 hover:bg-gold/10 aria-pressed:bg-gold/15 !px-4 !py-2 text-xs"
               >
                 {filter}
               </button>
@@ -94,7 +94,7 @@ function JournalPage() {
             </article>
           )}
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {visiblePosts.map((p) => (
               <article key={p.slug} className="group">
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-border mb-4">

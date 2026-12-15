@@ -78,13 +78,13 @@ function ContactPage() {
         intro="Share a few details and our strategists will reply within 12 hours with the first threads."
       />
 
-      <section className="py-16 px-6">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-[1fr_1.3fr] gap-16">
+      <section className="px-4 py-12 sm:px-6 lg:py-16">
+        <div className="max-w-5xl mx-auto grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-12">
           {/* Left column */}
-          <aside className="space-y-10">
+          <aside className="space-y-6 lg:space-y-10">
             <div>
               <div className="text-xs tracking-[0.3em] uppercase text-gold mb-3">Email</div>
-              <a href="mailto:hello@spacecodetech.com" className="font-serif italic text-2xl hover:text-gold">
+              <a href="mailto:hello@spacecodetech.com" className="font-serif italic text-2xl wrap-anywhere hover:text-gold">
                 hello@spacecodetech.com
               </a>
             </div>
@@ -102,7 +102,7 @@ function ContactPage() {
                   ["WhatsApp", "https://wa.me/2347064280764"],
                   ["GitHub", "https://github.com/mircleonagun?tab=repositories"],
                 ].map(([label, href]) => (
-                  <a key={label} href={href} target="_blank" rel="noreferrer" className="btn-ghost-gold hover:bg-gold/10 !text-xs">
+                  <a key={label} href={href} target="_blank" rel="noreferrer" className="btn-ghost-gold min-h-11 hover:bg-gold/10 !text-xs">
                     {label}
                   </a>
                 ))}
@@ -112,7 +112,7 @@ function ContactPage() {
 
           {/* Form */}
           <form
-            className="relative rounded-3xl border border-border bg-card/40 p-8 space-y-6 backdrop-blur-sm md:p-10"
+            className="relative min-w-0 rounded-3xl border border-border bg-card/40 p-5 space-y-6 backdrop-blur-sm sm:p-8 xl:p-10"
             onSubmit={handleSubmit}
             noValidate
             aria-busy={status === "submitting"}
@@ -129,16 +129,16 @@ function ContactPage() {
               </div>
             ) : (
               <>
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <Field label="Your name" name="name" placeholder="Miracle Onagun" required />
                   <Field label="Email" name="email" type="email" placeholder="you@studio.com" required />
                 </div>
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <Field label="Company" name="company" placeholder="Studio or brand" maxLength={150} />
                   <Field label="Website" name="website" placeholder="yourbrand.com" maxLength={500} />
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <SelectField label="Which thread?" name="service" options={SERVICES} />
                   <SelectField label="Budget" name="budget" options={BUDGETS} />
                 </div>
@@ -154,7 +154,7 @@ function ContactPage() {
                     required
                     maxLength={3000}
                     placeholder="Where you're headed, who it's for, what you've tried..."
-                    className="mt-3 w-full rounded-md border border-border bg-background px-4 py-3 text-sm focus:border-gold focus:outline-none"
+                    className="mt-3 w-full rounded-md border border-border bg-background px-4 py-3 text-base focus:border-gold focus:outline-none"
                   />
                 </div>
 
@@ -164,7 +164,7 @@ function ContactPage() {
                 </div>
 
                 {status === "error" && <p role="alert" className="text-sm text-destructive">{errorMessage}</p>}
-                <Button type="submit" disabled={status === "submitting"} className="btn-gold hover:btn-gold-hover w-full">
+                <Button type="submit" disabled={status === "submitting"} className="btn-gold hover:btn-gold-hover h-auto min-h-11 w-full">
                   {status === "submitting" ? "Submitting…" : "Submit Your Brief"}
                 </Button>
                 <p className="text-xs text-center tracking-widest uppercase text-muted-foreground">
@@ -205,7 +205,7 @@ function Field({
         required={required}
         maxLength={maxLength}
         autoComplete={name === "name" ? "name" : name === "email" ? "email" : name === "company" ? "organization" : undefined}
-        className="mt-3 w-full rounded-md border border-border bg-background px-4 py-3 text-sm focus:border-gold focus:outline-none"
+        className="mt-3 w-full rounded-md border border-border bg-background px-4 py-3 text-base focus:border-gold focus:outline-none"
       />
     </div>
   );
@@ -228,7 +228,7 @@ function SelectField({
         name={name}
         required
         defaultValue=""
-        className="mt-3 w-full rounded-md border border-border bg-background px-4 py-3 text-sm text-foreground focus:border-gold focus:outline-none"
+        className="mt-3 w-full rounded-md border border-border bg-background px-4 py-3 text-base text-foreground focus:border-gold focus:outline-none"
       >
         <option value="" disabled>Select an option</option>
         {options.map((option) => <option key={option} value={option}>{option}</option>)}

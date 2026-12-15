@@ -201,7 +201,7 @@ export function Preloader() {
   return (
     <div
       aria-hidden
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-background transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[100] hidden lg:motion-safe:flex items-center justify-center bg-background transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
         lift ? "-translate-y-full opacity-0" : ""
       }`}
     >

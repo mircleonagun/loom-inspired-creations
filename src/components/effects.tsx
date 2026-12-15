@@ -107,9 +107,9 @@ export function StickySplit({
   panels: { no: string; title: string; body: string }[];
 }) {
   return (
-    <section className="py-32 px-6">
-      <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-2">
-        <div className="md:sticky md:top-32 md:self-start">
+    <section className="py-16 sm:py-24 lg:py-32 px-6">
+      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2 lg:gap-16">
+        <div className="lg:sticky lg:top-32 lg:self-start">
           <p className="mb-4 text-xs uppercase tracking-[0.3em] text-gold-deep">{eyebrow}</p>
           <h2 className="font-serif text-4xl italic md:text-5xl">{title}</h2>
           <WordReveal text={blurb} className="mt-6 max-w-md text-sm leading-relaxed" />
